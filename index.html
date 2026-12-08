@@ -38,18 +38,33 @@
     .search input { width: 100%; min-width: 0; color: var(--ink); border: 0; background: transparent; height: 100%; padding: 0; font-size: 16px; outline: none; }
     .search input::placeholder { color: #6f787d; opacity: 1; }
     .search .clear { padding: 6px; margin-right: -6px; }
+    .search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
     .home-content { padding: 17px 16px 24px; }
     .home-content > h2 { margin: 0 0 12px; }
-    .home-card { width: 100%; text-align: left; background: #fff; border: 1px solid #e0e1e3; border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; display: block; }
+    .home-section { font-size: 13px; font-weight: 600; color: var(--muted); margin: 18px 2px 8px; }
+    .home-content > h2 + #home-cards > .home-section:first-child { margin-top: 0; }
+    .home-card { background: #fff; border: 1px solid #e0e1e3; border-radius: 16px; margin-bottom: 10px; overflow: hidden; }
+    .home-card.is-expanded { border-color: #c5d3e6; }
+    .card-row { display: flex; align-items: stretch; }
+    .card-toggle { flex: 1; min-width: 0; text-align: left; padding: 13px 4px 13px 16px; display: block; }
+    .card-sub { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 3px; }
+    .card-sub .meta { margin: 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-sub .dist { display: flex; align-items: center; gap: 2px; white-space: nowrap; color: var(--muted); font-size: 13px; }
+    .card-sub .icon { width: 16px; height: 16px; transition: transform .15s; }
+    .home-card.is-expanded .card-sub .icon { transform: rotate(180deg); }
+    .fav { flex: 0 0 48px; width: 48px; font-size: 22px; line-height: 1; color: #8f989f; display: grid; place-items: center; }
+    .fav[aria-pressed="true"] { color: var(--blue); }
+    .home-card.closed h3, .home-card.closed .price { color: var(--muted); }
     .card-heading { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
-    .card-heading h3 { font-size: 17px; font-weight: 600; }
+    .card-heading h3 { font-size: 17px; font-weight: 600; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .price { font-weight: 600; white-space: nowrap; }
     .meta { color: var(--muted); font-size: 13px; margin-top: 3px; }
     .open { color: var(--green); }
-    .home-card:has(.home-menu:not(.short)) { padding-bottom: 9px; }
-    .home-menu { border-top: 1px solid #ececec; margin-top: 11px; padding-top: 6px; font-size: 15px; line-height: 1.95; }
-    .home-menu.short { border: 0; padding: 0; margin-top: 9px; font-size: 13px; line-height: 1.5; }
-    .vegi { color: var(--green); font-size: 13px; margin-left: 5px; }
+    .home-menu { border-top: 1px solid #ececec; margin: 0 16px; padding: 8px 0 12px; font-size: 15px; line-height: 1.8; }
+    .home-menu .note { color: var(--muted); font-size: 13px; }
+    .home-menu .open-detail { display: inline-flex; align-items: center; gap: 4px; padding: 6px 0 0; font-weight: 600; }
+    .home-menu .open-detail .icon { width: 15px; height: 15px; }
+    .vegi { color: var(--muted); font-size: 13px; margin-left: 5px; }
     .footer { flex: 0 0 auto; padding: 11px 16px 15px; padding-bottom: max(15px, env(safe-area-inset-bottom)); border-top: 1px solid #e5e9ef; background: #fff; display: flex; gap: 10px; z-index: 3; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #bfc5cb; background: #e8f1fa; border-radius: 12px; color: var(--blue); min-height: 48px; padding: 0 12px; font-weight: 600; text-decoration: none; }
     .btn.primary { color: white; background: var(--blue); border-color: var(--blue); }
@@ -71,7 +86,7 @@
     .map-tool select { cursor: pointer; color: inherit; border: 0; outline: none; background: transparent; width: 100%; font-size: 13px; }
     .map-tool select option { color: var(--ink); background: white; }
     .map-tool.distance { width: 73px; padding-inline: 8px; }
-    .map-tool.sort { width: 77px; padding-inline: 8px; }
+    .map-tool.sort { width: auto; padding-inline: 8px; }
     .map-pin { position: absolute; background: transparent; border-radius: 14px; min-width: 40px; min-height: 40px; }
     .map-pin:focus-visible { background: #fff5; }
     .pin-menza { left: 63%; top: 32%; width: 31%; height: 11%; }
@@ -191,7 +206,7 @@
     [hidden] { display: none !important; }
     @media (prefers-reduced-motion: reduce) { *, *::after { transition: none !important; scroll-behavior: auto !important; } }
     @media (max-height: 700px) { .filter-content { padding-top: 12px; } .modal .modal-header { margin-top: 0; } .review-form .star-picker { margin-top: 8px; } .rating-caption { margin-bottom: 12px; } }
-    .desktop-header, .desktop-back, .desktop-dish { display: none; }
+    .desktop-header, .desktop-back { display: none; }
     .overview-map, .detail-map { isolation: isolate; }
     .live-map { position: absolute; inset: 0; z-index: 0; background: #e4ecd9; }
     .map-notice { position: absolute; z-index: 2; left: 12px; right: 12px; bottom: 76px; max-width: 470px; margin: auto; padding: 10px 14px; background: #fffffff2; border: 1px solid #cbd4df; border-radius: 10px; font-size: 13px; box-shadow: 0 2px 8px #0001; }
@@ -203,7 +218,8 @@
     .leaflet-tooltip.restaurant-label { padding: 3px 6px; border-radius: 2px; color: #25292b; font-size: 12px; box-shadow: 0 1px 3px #0003; }
     .leaflet-tooltip.restaurant-label::before { display: none; }
     .leaflet-tooltip.fri-label { background: #394343; border: 0; color: white; font-weight: 600; }
-    .result-card:hover, .result-card:focus-visible { border-color: var(--blue); }
+    .result-card:hover, .result-card:focus-visible, .home-card:hover, .home-card:has(:focus-visible) { border-color: var(--blue); }
+    .home-card.is-highlighted { outline: 2px solid var(--blue); outline-offset: -2px; }
     @media (max-width: 899px) {
       body { display: block; background: var(--bg); }
       #app { max-width: none; max-height: none; box-shadow: none; }
@@ -212,7 +228,7 @@
     }
     /* Desktop dimensions scale with the supplied 2000 × 1250 Figma exports. */
     @media (min-width: 900px) {
-      :root { --d: clamp(.85px, .0694444vw, 1.38889px); --sidebar: calc(420 * var(--d)); --header: calc(72 * var(--d)); }
+      :root { --d: clamp(.85px, .0625vw, 1px); --sidebar: calc(420 * var(--d)); --header: calc(72 * var(--d)); }
       body { display: block; background: var(--bg); font-size: calc(14 * var(--d)); }
       #app { display: flex; flex-direction: column; max-width: none; max-height: none; min-height: 500px; box-shadow: none; }
       .desktop-header { display: flex; flex: 0 0 var(--header); align-items: center; gap: calc(24 * var(--d)); padding: 0 calc(32 * var(--d)); background: white; border-bottom: 1px solid #e0e5eb; }
@@ -229,27 +245,45 @@
       .scroll::-webkit-scrollbar-thumb { background: #cbd4e1; border-radius: 6px; }
       .btn { min-height: calc(44 * var(--d)); border-radius: calc(12 * var(--d)); padding-inline: calc(16 * var(--d)); gap: calc(8 * var(--d)); font-size: calc(15 * var(--d)); }
       .btn:hover { filter: brightness(.97); }
-      [data-route="home"] > .screen { width: min(calc(1040 * var(--d)), calc(100% - 64px)); align-self: center; padding-top: calc(48 * var(--d)); overflow-y: auto; }
-      .home-content { flex: 0 0 auto; overflow: visible; padding: 0; }
-      .home-content > h2 { font-size: calc(23 * var(--d)); line-height: calc(44 * var(--d)); margin: 0 0 calc(20 * var(--d)); }
-      #home-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(16 * var(--d)); align-items: start; }
-      #home-cards > .empty { grid-column: 1 / -1; }
-      .home-card, .home-card:has(.home-menu:not(.short)) { padding: calc(18 * var(--d)) calc(20 * var(--d)); margin: 0; border-radius: calc(15 * var(--d)); }
-      .card-heading h3 { font-size: calc(18 * var(--d)); }
-      .card-heading .price { font-size: calc(16 * var(--d)); }
-      .home-card .meta { font-size: calc(14 * var(--d)); margin-top: calc(4 * var(--d)); }
-      .home-menu, .home-menu.short { border-top: 1px solid #ececec; margin-top: calc(15 * var(--d)); padding-top: calc(5 * var(--d)); font-size: calc(15 * var(--d)); line-height: 1.9; }
-      .desktop-dish { display: block; }
-      .vegi { font-size: calc(14 * var(--d)); margin-left: calc(6 * var(--d)); }
-      .home-footer { position: absolute; top: calc(48 * var(--d)); right: 0; padding: 0; border: 0; background: none; gap: calc(12 * var(--d)); }
-      .home-footer .btn { flex: none; padding-inline: calc(18 * var(--d)); }
-      .home-footer [data-action="surprise"] { order: -1; }
+      .home-content { width: 100%; padding: calc(28 * var(--d)) max(calc(32 * var(--d)), calc((100% - 1200 * var(--d)) / 2)) calc(48 * var(--d)); }
+      .home-top { display: flex; justify-content: space-between; align-items: center; gap: calc(16 * var(--d)); margin-bottom: calc(14 * var(--d)); }
+      .home-top h2 { font-size: calc(22 * var(--d)); margin: 0; }
+      .board-head, .board-row { display: grid; grid-template-columns: calc(28 * var(--d)) minmax(calc(210 * var(--d)), 1.25fr) repeat(3, minmax(0, 1fr)) calc(76 * var(--d)) calc(64 * var(--d)); column-gap: calc(14 * var(--d)); align-items: center; }
+      .board-head { padding: 0 calc(16 * var(--d)) calc(6 * var(--d)); font-size: calc(12 * var(--d)); font-weight: 600; color: var(--muted); }
+      .board-title { grid-column: span 2; margin: 0 0 0 calc(-12 * var(--d)); font-size: calc(14 * var(--d)); font-weight: 600; color: var(--ink); }
+      .board-row + .board-head { margin-top: calc(20 * var(--d)); }
+      .board-head .span3 { grid-column: span 3; padding-left: calc(13 * var(--d)); }
+      .board-head .num, .board-price, .board-dist { text-align: right; }
+      .board-row { position: relative; min-height: calc(62 * var(--d)); padding: calc(10 * var(--d)) calc(16 * var(--d)); margin-bottom: calc(8 * var(--d)); background: #fff; border: 1px solid #e0e1e3; border-radius: calc(12 * var(--d)); }
+      .board-row:hover, .board-row:has(:focus-visible) { border-color: var(--blue); }
+      .board-row .fav { position: relative; z-index: 1; width: auto; height: calc(36 * var(--d)); font-size: calc(20 * var(--d)); }
+      .board-name { display: block; max-width: 100%; padding: 0; text-align: left; font-size: calc(16 * var(--d)); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .board-name::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+      .board-name:focus-visible { outline: none; }
+      .board-row .meta { font-size: calc(13 * var(--d)); margin-top: calc(2 * var(--d)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .dish-cell { min-width: 0; padding-left: calc(13 * var(--d)); border-left: 1px solid #eceef1; font-size: calc(14 * var(--d)); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .board-price { font-weight: 600; font-size: calc(15 * var(--d)); }
+      .board-dist { color: var(--muted); font-size: calc(13 * var(--d)); }
+      .board-row.closed .board-name, .board-row.closed .dish-cell, .board-row.closed .board-price { color: var(--muted); }
+      .home-section { font-size: calc(13 * var(--d)); margin: calc(20 * var(--d)) 2px calc(8 * var(--d)); }
+      .home-card { margin-bottom: calc(10 * var(--d)); border-radius: calc(16 * var(--d)); }
+      .card-toggle { padding: calc(14 * var(--d)) calc(4 * var(--d)) calc(14 * var(--d)) calc(18 * var(--d)); }
+      .card-heading h3 { font-size: calc(17 * var(--d)); }
+      .card-heading .price { font-size: calc(15 * var(--d)); }
+      .home-card .meta, .card-sub .dist { font-size: calc(13 * var(--d)); }
+      .fav { flex-basis: calc(52 * var(--d)); width: calc(52 * var(--d)); font-size: calc(22 * var(--d)); }
+      .fav:hover { color: var(--blue); }
+      .home-menu { margin: 0 calc(18 * var(--d)); padding: calc(8 * var(--d)) 0 calc(12 * var(--d)); font-size: calc(15 * var(--d)); }
+      .vegi { font-size: calc(13 * var(--d)); }
+      .home-top .home-footer { padding: 0; gap: calc(10 * var(--d)); background: none; border: 0; }
+      .home-top .home-footer .btn { flex: none; padding-inline: calc(18 * var(--d)); }
+      .home-top [data-action="surprise"] { order: -1; }
       .explore > .overview-map, .desktop-map { position: absolute; inset: 0 0 0 var(--sidebar); height: auto; background-size: cover; }
       .map-toolbar { top: calc(20 * var(--d)); left: calc(24 * var(--d)); right: auto; gap: calc(8 * var(--d)); }
       .map-tool { height: calc(36 * var(--d)); border-radius: calc(8 * var(--d)); padding-inline: calc(12 * var(--d)); background: #e8eff9; border-color: #bec5cb; font-size: calc(15 * var(--d)); }
       .map-tool.home { display: none; }
       .map-tool.distance { width: calc(74 * var(--d)); }
-      .map-tool.sort { width: calc(77 * var(--d)); }
+      .map-tool.sort { width: auto; }
       .map-tool select { font-size: calc(15 * var(--d)); }
       .results-sheet, .results-sheet.expanded { inset: calc(72 * var(--d)) auto 0 0; width: var(--sidebar); background: var(--bg); border: 0; border-radius: 0; transition: none; }
       .results-sheet .drag-handle { display: none; }
@@ -364,9 +398,16 @@
       { id: 'menza', name: 'Menza Rožna', cuisine: 'Domača', tags: ['Domača','Tradicionalna'], price: 1.50, distance: 450, rating: 4.3, count: 128, close: '16:00', open: true, benefits: true, diets: ['Vegetarijansko','Brez glutena'], address: 'Svetčeva ulica 9, Ljubljana', dishes: [['Goveji golaž, polenta','juha, solata, jabolko'],['Zelenjavna rižota','bučna juha, solata, jogurt',true],['Pečen piščanec, krompir','juha, zelje, sadje']] },
       { id: 'bistro', name: 'Bistro Večna pot', cuisine: 'Domača', tags: ['Domača','Tradicionalna','Zajtrk'], price: .87, distance: 200, rating: 4.5, count: 64, close: '15:00', open: true, benefits: true, diets: ['Vegetarijansko','Brez laktoze'], address: 'Večna pot, Ljubljana', dishes: [['Piščančji zrezek, riž','juha, solata, sadje'],['Testenine z zelenjavo','juha, solata',true]] },
       { id: 'wok', name: 'Wok Center Rožna', cuisine: 'Kitajska', tags: ['Kitajska','Orientalska'], price: 1.80, distance: 650, rating: 4.1, count: 87, close: '21:00', open: true, benefits: true, diets: ['Vegetarijansko','Vegansko','Brez glutena','Brez laktoze'], address: 'Rožna dolina, Ljubljana', dishes: [['Piščanec z zelenjavo, riž','kislo-pekoča juha, solata'],['Zelenjavni wok s tofujem','riž, sadje',true]] },
-      { id: 'falafel', name: 'Falafel Kotiček', cuisine: 'Orientalska', tags: ['Orientalska','Veganska','Kebab'], price: 1.20, distance: 1200, rating: 4.6, count: 93, close: '20:00', open: true, benefits: true, diets: ['Vegetarijansko','Vegansko','Brez laktoze','Halal'], address: 'Cesta na Brdo, Ljubljana', dishes: [['Falafel krožnik, humus','solata, pita, sadje',true]] },
+      { id: 'falafel', name: 'Falafel Kotiček', cuisine: 'Orientalska', tags: ['Orientalska','Veganska','Kebab'], price: 1.20, distance: 1200, rating: 4.6, count: 93, close: '20:00', open: true, benefits: true, diets: ['Vegetarijansko','Vegansko','Brez laktoze','Halal'], address: 'Cesta na Brdo, Ljubljana', dishes: [['Falafel krožnik, humus','solata, pita, sadje',true],['Pita s halloumijem','solata, sadje',true]] },
       { id: 'solatni', name: 'Solatni bar Center', cuisine: 'Solate', tags: ['Veganska','Zajtrk'], price: 3.20, distance: 1800, rating: 4.2, count: 42, close: '18:00', open: false, benefits: false, diets: ['Vegetarijansko','Vegansko','Brez glutena'], address: 'Center, Ljubljana', dishes: [['Solatni krožnik s kvinojo','zelenjavna juha, sadje',true]] },
       { id: 'pica', name: 'Picerija Rožna', cuisine: 'Pica', tags: ['Pica','Hitra hrana'], price: 2.50, distance: 850, rating: 4.4, count: 75, close: '22:00', open: true, benefits: false, diets: ['Vegetarijansko'], address: 'Rožna dolina, Ljubljana', dishes: [['Pica klasika','juha, solata'],['Pica z zelenjavo','juha, solata',true]] },
+      { id: 'sendvic', name: 'Sendvič postaja', cuisine: 'Sendviči', tags: ['Sendviči','Zajtrk','Hitra hrana'], price: .90, distance: 300, rating: 3.9, count: 38, close: '14:00', open: true, benefits: true, diets: ['Vegetarijansko'], address: 'Večna pot, Ljubljana', dishes: [['Sendvič s puranom','jogurt, sadje'],['Sendvič s sirom in zelenjavo','jogurt, sadje',true]] },
+      { id: 'burger', name: 'Burger kotiček Rožna', cuisine: 'Burgerji', tags: ['Burgerji','Hitra hrana'], price: 2.90, distance: 700, rating: 4.3, count: 110, close: '22:00', open: true, benefits: true, diets: ['Vegetarijansko','Brez laktoze'], address: 'Rožna dolina, Ljubljana', dishes: [['Klasični burger, krompirček','solata, sok'],['Burger s fižolovo polpeto','krompirček, solata',true]] },
+      { id: 'zeleni', name: 'Zeleni kotiček', cuisine: 'Veganska', tags: ['Veganska'], price: 1.60, distance: 800, rating: 4.5, count: 72, close: '17:00', open: true, benefits: true, diets: ['Vegetarijansko','Vegansko','Brez laktoze','Brez glutena'], address: 'Vič, Ljubljana', dishes: [['Buddha skleda s tofujem','juha, sadje',true],['Lečina enolončnica','kruh, solata',true]] },
+      { id: 'kebab', name: 'Kebab hiša Vič', cuisine: 'Kebab', tags: ['Kebab','Hitra hrana','Orientalska'], price: 2.10, distance: 1100, rating: 4.0, count: 51, close: '23:00', open: true, benefits: true, diets: ['Halal'], address: 'Tržaška cesta, Ljubljana', dishes: [['Kebab krožnik, pomfri','solata, jogurt'],['Falafel v tortilji','solata, jogurt',true]] },
+      { id: 'gostilna', name: 'Gostilna pod Rožnikom', cuisine: 'Domača', tags: ['Domača','Tradicionalna'], price: 2.20, distance: 1300, rating: 4.6, count: 140, close: '22:00', open: true, benefits: true, diets: ['Vegetarijansko','Brez glutena'], address: 'Rožna dolina, Ljubljana', dishes: [['Ričet s klobaso','kruh, solata'],['Štruklji s skuto','juha, solata',true],['Svinjska pečenka, pire','juha, solata']] },
+      { id: 'taqueria', name: 'Taqueria Vič', cuisine: 'Mehiška', tags: ['Mehiška'], price: 2.40, distance: 1400, rating: 4.5, count: 67, close: '21:00', open: true, benefits: false, diets: ['Vegetarijansko','Brez glutena'], address: 'Vič, Ljubljana', dishes: [['Tacos s piščancem','nachos, salsa'],['Burrito s fižolom','solata, salsa',true]] },
+      { id: 'sushi', name: 'Sushi bar Rožna', cuisine: 'Morska hrana', tags: ['Morska hrana','Orientalska'], price: 3.50, distance: 1600, rating: 4.4, count: 45, close: '21:00', open: false, benefits: false, diets: ['Brez laktoze'], address: 'Rožna dolina, Ljubljana', dishes: [['Sushi krožnik','miso juha, solata'],['Vegi maki','miso juha',true]] },
       { id: 'indijska', name: 'Indijska kuhinja', cuisine: 'Indijska', tags: ['Indijska','Orientalska'], price: 2.80, distance: 950, rating: 4.7, count: 56, close: '21:00', open: true, benefits: true, diets: ['Vegetarijansko','Vegansko','Brez glutena','Halal'], address: 'Vič, Ljubljana', dishes: [['Piščančji curry, riž','juha, solata'],['Čičerikin curry','basmati riž, solata',true]] }
     ];
     const cuisines = ['Kitajska','Pica','Burgerji','Tradicionalna','Kebab','Mehiška','Domača','Veganska','Sendviči','Indijska','Morska hrana','Zajtrk','Hitra hrana','Orientalska'];
@@ -380,15 +421,15 @@
     for (const id of Object.keys(reviews)) {
       reviews[id] = Array.isArray(reviews[id]) ? reviews[id].filter(r => r && typeof r.name === 'string' && typeof r.text === 'string' && Number.isInteger(r.rating) && r.rating >= 1 && r.rating <= 5) : [];
     }
-    const state = { route: 'home', restaurant: 'menza', origin: 'home', filterOrigin: 'explore', query: '', favorites: false, applied: null, draft: referenceFilters(), expandedDiet: false, expandedMap: false, sort: '', day: 0, modal: null, reviewRating: 4, reviewName: '', reviewText: '' };
+    const state = { route: 'home', restaurant: 'menza', origin: 'home', filterOrigin: 'explore', query: '', expanded: new Set(), applied: null, draft: referenceFilters(), expandedDiet: false, expandedMap: false, sort: '', day: 0, modal: null, reviewRating: 4, reviewName: '', reviewText: '' };
     const desktop = matchMedia('(min-width: 900px)');
     // Approximate demo locations corresponding to the supplied Figma map.
-    const coordinates = { menza: [46.0520,14.4710], bistro: [46.0513,14.4675], wok: [46.0488,14.4702], falafel: [46.0486,14.4658], solatni: [46.0460,14.4860], pica: [46.0450,14.4770], indijska: [46.0470,14.4810] };
+    const coordinates = { menza: [46.0520,14.4710], bistro: [46.0513,14.4675], wok: [46.0488,14.4702], falafel: [46.0486,14.4658], solatni: [46.0460,14.4860], pica: [46.0450,14.4770], indijska: [46.0470,14.4810], sendvic: [46.0508,14.4672], burger: [46.0478,14.4728], zeleni: [46.0466,14.4745], kebab: [46.0455,14.4640], gostilna: [46.0538,14.4752], taqueria: [46.0445,14.4705], sushi: [46.0432,14.4785] };
     const fri = [46.0502,14.4690];
     let liveMap, markerLayer, mapView;
     const mapResize = new ResizeObserver(() => liveMap?.invalidateSize({pan: false}));
     function desktopHeader() {
-      return `<header class="desktop-header"><button class="desktop-brand" data-action="home">Kam na bone?</button>${searchBox()}<nav aria-label="Glavna navigacija"><button data-action="favorites" ${state.route === 'home' ? 'aria-current="page"' : ''}>Priljubljeni</button><button data-action="explore" ${state.route !== 'home' ? 'aria-current="page"' : ''}>Zemljevid</button></nav></header>`;
+      return `<header class="desktop-header"><button class="desktop-brand" data-action="home">Kam na bone?</button>${searchBox()}<nav aria-label="Glavna navigacija"><button data-action="home" ${state.route === 'home' ? 'aria-current="page"' : ''}>Danes</button><button data-action="explore" ${state.route !== 'home' ? 'aria-current="page"' : ''}>Zemljevid</button></nav></header>`;
     }
     function mountMap() {
       if (!window.L || liveMap) return;
@@ -417,6 +458,7 @@
       });
       markerLayer = L.layerGroup().addTo(liveMap);
       host.classList.add('map-ready');
+      liveMap.on('click', () => { if (state.route === 'detail') navigate('explore'); });
       liveMap.on('moveend', () => { if (desktop.matches) mapView = {center: liveMap.getCenter(), zoom: liveMap.getZoom()}; });
       mapResize.observe(host);
       updateMapMarkers();
@@ -424,15 +466,15 @@
     function updateMapMarkers() {
       if (!liveMap || !markerLayer) return;
       markerLayer.clearLayers();
-      const list = state.route === 'detail' ? restaurants : filteredRestaurants();
+      const list = state.route === 'detail' ? restaurants : state.route === 'home' ? restaurants.filter(textMatches) : filteredRestaurants();
       list.forEach(r => {
         const selected = state.route === 'detail' && state.restaurant === r.id;
-        const pin = L.divIcon({className:'restaurant-marker', iconSize:[26,38], iconAnchor:[13,38], html:`<svg viewBox="0 0 26 38" aria-hidden="true"><path fill="${selected ? '#c72c47' : '#258fc5'}" d="M13 0C5.8 0 0 5.8 0 13c0 9 13 25 13 25s13-16 13-25C26 5.8 20.2 0 13 0Z"/><circle cx="13" cy="12" r="4.7" fill="white"/></svg>`});
+        const pin = L.divIcon({className:'restaurant-marker', iconSize:[26,38], iconAnchor:[13,38], html:`<svg viewBox="0 0 26 38" aria-hidden="true"><path fill="${selected ? '#c72c47' : '#258fc5'}" d="M13 0C5.8 0 0 5.8 0 13c0 9 13 25 13 25s13-16 13-25C26 5.8 20.2 0 13 0Z"/>${saved.has(r.id) ? '<path fill="white" d="M13 5.6l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6z"/>' : '<circle cx="13" cy="12" r="4.7" fill="white"/>'}</svg>`});
         const marker = L.marker(coordinates[r.id], {icon:pin, title:r.name, alt:r.name, keyboard:true}).addTo(markerLayer);
         marker.bindTooltip(esc(r.name), {permanent:true, direction:'right', offset:[12,-25], className:'restaurant-label'});
         marker.on('click', () => navigate('detail',r.id));
-        marker.on('mouseover', () => app.querySelector(`.result-card[data-id="${r.id}"]`)?.classList.add('is-highlighted'));
-        marker.on('mouseout', () => app.querySelector(`.result-card[data-id="${r.id}"]`)?.classList.remove('is-highlighted'));
+        marker.on('mouseover', () => app.querySelector(`.result-card[data-id="${r.id}"], .home-card[data-id="${r.id}"]`)?.classList.add('is-highlighted'));
+        marker.on('mouseout', () => app.querySelector(`.result-card[data-id="${r.id}"], .home-card[data-id="${r.id}"]`)?.classList.remove('is-highlighted'));
       });
       L.circleMarker(fri,{radius:5,color:'white',weight:3,fillColor:'#394343',fillOpacity:1}).addTo(markerLayer).bindTooltip('FRI',{permanent:true,direction:'right',className:'restaurant-label fri-label'});
     }
@@ -452,23 +494,39 @@
       let list = restaurants.filter(textMatches);
       const f = state.applied;
       if (f) list = list.filter(r => (!f.cuisines.length || f.cuisines.some(c => r.tags.includes(c))) && r.distance <= f.distance && r.price <= f.price && r.rating >= f.rating && (!f.open || r.open) && (!f.benefits || r.benefits) && f.diets.every(d => r.diets.includes(d)));
+      if (!state.sort) list.sort((a,b) => (saved.has(b.id) - saved.has(a.id)) || a.distance - b.distance);
       if (state.sort === 'price') list.sort((a,b) => a.price - b.price);
       if (state.sort === 'distance') list.sort((a,b) => a.distance - b.distance);
       if (state.sort === 'rating') list.sort((a,b) => b.rating - a.rating);
       return list;
     }
     function emptyState() { return `<div class="empty"><h2>Ni zadetkov</h2><p>Poskusi drugo iskanje ali prilagodi filtre.</p><button class="btn" data-action="clear-all">Ponastavi iskanje</button></div>`; }
-    function homeCards() {
-      const list = state.favorites ? restaurants.filter(r => saved.has(r.id) && textMatches(r)) : state.query.trim() ? restaurants.filter(textMatches) : ['menza','falafel','solatni'].map(id => restaurants.find(r => r.id === id));
-      return list.map(r => `<button class="home-card" data-action="restaurant" data-id="${r.id}"><div class="card-heading"><h3>${r.name}</h3><span class="price">${euro(r.price)}</span></div><div class="meta">${r.cuisine} · ${status(r)}</div>${r.open ? `<div class="home-menu ${r.dishes.length === 1 ? 'short' : ''}">${r.dishes.map(d => `<div>${d[0]}${d[2] && r.dishes.length > 1 ? '<span class="vegi">vegi</span>' : ''}</div>`).join('')}</div>` : ''}</button>`).join('') || emptyState();
+    function homeCard(r) {
+      const open = state.expanded.has(r.id), fav = saved.has(r.id);
+      return `<article class="home-card ${open ? 'is-expanded' : ''} ${r.open ? '' : 'closed'}" data-id="${r.id}"><div class="card-row"><button class="card-toggle" data-action="toggle-card" data-id="${r.id}" aria-expanded="${open}" aria-controls="menu-${r.id}"><div class="card-heading"><h3>${r.name}</h3><span class="price">${euro(r.price)}</span></div><div class="card-sub"><span class="meta">${r.cuisine} - ${status(r)}</span><span class="dist">${meters(r.distance)}${icon('down')}</span></div></button><button class="fav" data-action="fav" data-id="${r.id}" aria-pressed="${fav}" aria-label="${fav ? 'Odstrani iz priljubljenih' : 'Dodaj med priljubljene'}: ${r.name}">${fav ? '★' : '☆'}</button></div><div class="home-menu" id="menu-${r.id}" ${open ? '' : 'hidden'}>${r.open ? '' : '<div class="note">Jutrišnji meni</div>'}${r.dishes.map(d => `<div>${d[0]}${d[2] ? '<span class="vegi">vegi</span>' : ''}</div>`).join('')}<button class="link open-detail" data-action="restaurant" data-id="${r.id}">Odpri lokal${icon('right')}</button></div></article>`;
     }
-    function renderHome() { return `<section class="screen" aria-label="Današnja ponudba">${searchBox()}<div class="scroll home-content"><h2 id="home-heading">${state.query.trim() ? 'Rezultati iskanja' : 'Danes - pon 7. 12.'}</h2><div id="home-cards">${homeCards()}</div></div><footer class="footer home-footer"><button class="btn primary" data-action="explore">${icon('map')}Razišči</button><button class="btn" data-action="surprise">${icon('dice')}Preseneti me</button></footer></section>`; }
-    function resultCards(list) { return list.map(r => `<button class="result-card" data-action="restaurant" data-id="${r.id}"><div><h3>${saved.has(r.id) ? '<span class="saved-star">★ </span>' : ''}${r.name}</h3><div class="meta">${r.cuisine} · ${status(r)}</div></div><div class="right"><div class="price">${icon('wallet')}${euro(r.price)}</div><div class="meta">${icon('pin')}${meters(r.distance)}</div></div></button>`).join('') || emptyState(); }
+    function homeRow(r) {
+      const fav = saved.has(r.id);
+      const cells = [0,1,2].map(i => { const d = r.dishes[i]; return `<div class="dish-cell" ${d ? `title="${esc(d[0])}"` : ''}>${d ? d[0] + (d[2] ? '<span class="vegi">vegi</span>' : '') : ''}</div>`; }).join('');
+      return `<article class="board-row ${r.open ? '' : 'closed'}" data-id="${r.id}"><button class="fav" data-action="fav" data-id="${r.id}" aria-pressed="${fav}" aria-label="${fav ? 'Odstrani iz priljubljenih' : 'Dodaj med priljubljene'}: ${r.name}">${fav ? '★' : '☆'}</button><div class="board-name-cell"><button class="board-name" data-action="restaurant" data-id="${r.id}">${r.name}</button><div class="meta">${r.cuisine} - ${status(r)}</div></div>${cells}<div class="board-price">${euro(r.price)}</div><div class="board-dist">${meters(r.distance)}</div></article>`;
+    }
+    function homeCards() {
+      const order = (a, b) => (b.open - a.open) || a.distance - b.distance;
+      const list = restaurants.filter(textMatches).sort(order);
+      const favs = list.filter(r => saved.has(r.id)), rest = list.filter(r => !saved.has(r.id));
+      if (!list.length) return emptyState();
+      const board = desktop.matches, item = board ? homeRow : homeCard;
+      const title = t => board ? `<div class="board-head"><h3 class="board-title">${t}</h3><span class="span3" aria-hidden="true">Meni dneva</span><span class="num" aria-hidden="true">Doplačilo</span><span class="num" aria-hidden="true">Razdalja</span></div>` : `<h3 class="home-section">${t}</h3>`;
+      return (favs.length ? title('Priljubljeni') + favs.map(item).join('') : '') + (rest.length ? title(favs.length ? 'Ostali lokali' : 'Vsi lokali') + rest.map(item).join('') : '');
+    }
+    const homeHeading = () => state.query.trim() ? 'Rezultati iskanja' : 'Danes - pon 7. 12.';
+    function renderHome() { return `<section class="screen" aria-label="Današnja ponudba">${searchBox()}<div class="scroll home-content"><h2 id="home-heading">${homeHeading()}</h2><div id="home-cards">${homeCards()}</div></div><footer class="footer home-footer"><button class="btn primary" data-action="explore">${icon('map')}Razišči</button><button class="btn" data-action="surprise">${icon('dice')}Preseneti me</button></footer></section>`; }
+    function resultCards(list) { return list.map(r => `<button class="result-card" data-action="restaurant" data-id="${r.id}"><div><h3>${saved.has(r.id) ? '<span class="saved-star">★ </span>' : ''}${r.name}</h3><div class="meta">${r.cuisine} - ${status(r)}</div></div><div class="right"><div class="price">${icon('wallet')}${euro(r.price)}</div><div class="meta">${icon('pin')}${meters(r.distance)}</div></div></button>`).join('') || emptyState(); }
     const countLabel = n => `${n} ${n === 1 ? 'lokal' : n === 2 ? 'lokala' : n === 3 || n === 4 ? 'lokali' : 'lokalov'} blizu FRI`;
     function renderExplore() {
       const list = filteredRestaurants();
       const distance = state.applied?.distance || 1000;
-      return `<section class="screen explore" aria-label="Razišči lokale"><div class="overview-map" role="group" aria-label="Zemljevid lokalov v bližini FRI">${['menza','bistro','wok','falafel'].map(id => `<button class="map-pin pin-${id}" data-action="restaurant" data-id="${id}" aria-label="${restaurants.find(r => r.id === id).name}"></button>`).join('')}<button class="icon-btn locate" data-action="locate" aria-label="Prikaži okolico FRI">${icon('locate')}</button><div class="attribution"><a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> | © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></div></div>${searchBox(true)}<div class="map-toolbar"><button class="map-tool home" data-action="home" aria-label="Domov">${icon('home')}</button><button class="map-tool" data-action="filters">${icon('filters')}Filtri</button><label class="map-tool active distance"><select id="map-distance" aria-label="Največja razdalja">${[100,500,1000,2000,5000].map(n => `<option value="${n}" ${distance === n ? 'selected' : ''}>${meters(n)}</option>`).join('')}</select></label><label class="map-tool sort"><select id="map-sort" aria-label="Razvrsti lokale"><option value="" ${!state.sort ? 'selected' : ''}>Cena</option><option value="price" ${state.sort === 'price' ? 'selected' : ''}>Cena ↑</option><option value="distance" ${state.sort === 'distance' ? 'selected' : ''}>Bližina</option><option value="rating" ${state.sort === 'rating' ? 'selected' : ''}>Ocena</option></select></label></div><section class="results-sheet ${state.expandedMap ? 'expanded' : ''}" aria-label="Seznam lokalov"><button class="drag-handle" data-action="expand-map" aria-label="Razširi ali skrči seznam" aria-expanded="${state.expandedMap}"></button><h2 id="results-count">${countLabel(list.length)}</h2><div class="scroll results-list" id="results-list">${resultCards(list)}</div></section></section>`;
+      return `<section class="screen explore" aria-label="Razišči lokale"><div class="overview-map" role="group" aria-label="Zemljevid lokalov v bližini FRI">${['menza','bistro','wok','falafel'].map(id => `<button class="map-pin pin-${id}" data-action="restaurant" data-id="${id}" aria-label="${restaurants.find(r => r.id === id).name}"></button>`).join('')}<button class="icon-btn locate" data-action="locate" aria-label="Prikaži okolico FRI">${icon('locate')}</button><div class="attribution"><a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> | © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></div></div>${searchBox(true)}<div class="map-toolbar"><button class="map-tool home" data-action="home" aria-label="Domov">${icon('home')}</button><button class="map-tool" data-action="filters">${icon('filters')}Filtri</button><label class="map-tool active distance"><select id="map-distance" aria-label="Največja razdalja">${[100,500,1000,2000,5000].map(n => `<option value="${n}" ${distance === n ? 'selected' : ''}>${meters(n)}</option>`).join('')}</select></label><label class="map-tool sort"><select id="map-sort" aria-label="Razvrsti lokale"><option value="" ${!state.sort ? 'selected' : ''}>Priporočeno</option><option value="price" ${state.sort === 'price' ? 'selected' : ''}>Cena ↑</option><option value="distance" ${state.sort === 'distance' ? 'selected' : ''}>Bližina</option><option value="rating" ${state.sort === 'rating' ? 'selected' : ''}>Ocena</option></select></label></div><section class="results-sheet ${state.expandedMap ? 'expanded' : ''}" aria-label="Seznam lokalov"><button class="drag-handle" data-action="expand-map" aria-label="Razširi ali skrči seznam" aria-expanded="${state.expandedMap}"></button><h2 id="results-count">${countLabel(list.length)}</h2><div class="scroll results-list" id="results-list">${resultCards(list)}</div></section></section>`;
     }
     function distancePosition(n) { return n <= 500 ? (n - 100) / 400 * 42 : n <= 1000 ? 42 + (n - 500) / 500 * 18 : 60 + (n - 1000) / 4000 * 40; }
     function positionDistance(p) { return Math.round((p <= 42 ? 100 + p / 42 * 400 : p <= 60 ? 500 + (p - 42) / 18 * 500 : 1000 + (p - 60) / 40 * 4000) / 50) * 50; }
@@ -485,10 +543,10 @@
     }
     function menuPanel(r) { return `<div class="day-nav"><button class="link" data-action="previous-day" ${state.day <= -1 ? 'disabled' : ''}>${icon('left')}${state.day === 1 ? 'Danes' : 'Včeraj'}</button><span class="day-label">${state.day === 0 ? 'DANES - PON 7. 12.' : state.day < 0 ? 'VČERAJ - NED 6. 12.' : 'JUTRI - TOR 8. 12.'}</span><button class="link" data-action="next-day" ${state.day >= 1 ? 'disabled' : ''}>${state.day === -1 ? 'Danes' : 'Jutri'}${icon('right')}</button></div>${dayDishes(r).map(d => `<div class="dish">${d[0]}${d[2] ? '<span class="vegi">vegi</span>' : ''}<small>${d[1]}</small></div>`).join('')}`; }
     function restaurantReviews(r) { return [...(reviews[r.id] || []), ...(r.id === 'menza' ? [{ name: 'Ana', when: 'danes', rating: 5, text: 'Rižota je bila dobra, porcija velika. Pred 12h ni vrste.' },{ name: 'Luka', when: 'včeraj', rating: 3, text: 'Golaž v redu, ampak ob 12:30 dolga vrsta.' }] : [{ name: 'Ana', when: 'danes', rating: 5, text: 'Dobra hrana in prijazna postrežba.' },{ name: 'Luka', when: 'včeraj', rating: 4, text: 'Dobra izbira za kosilo med predavanji.' }])]; }
-    function reviewCards(list) { return list.map(r => `<article class="review"><div class="review-meta"><strong>${esc(r.name)}</strong> · ${esc(r.when || 'danes')} <span class="review-stars" aria-label="${r.rating} od 5 zvezdic">${'★'.repeat(r.rating)}<span class="off">${'★'.repeat(5-r.rating)}</span></span></div>${r.text ? `<p>${esc(r.text)}</p>` : ''}</article>`).join(''); }
+    function reviewCards(list) { return list.map(r => `<article class="review"><div class="review-meta"><strong>${esc(r.name)}</strong> - ${esc(r.when || 'danes')} <span class="review-stars" aria-label="${r.rating} od 5 zvezdic">${'★'.repeat(r.rating)}<span class="off">${'★'.repeat(5-r.rating)}</span></span></div>${r.text ? `<p>${esc(r.text)}</p>` : ''}</article>`).join(''); }
     function renderDetail() {
       const r = currentRestaurant(), count = r.count + (reviews[r.id] || []).length;
-      return `<section class="screen" aria-label="${r.name}"><div class="scroll detail-content"><div class="detail-map" role="group" aria-label="Lokacija lokala ${r.name}"><button class="icon-btn back" data-action="back" aria-label="Nazaj">${icon('back')}</button><span class="map-name">${r.name}</span></div><div class="detail-intro"><h1>${r.name}</h1><p class="meta">${r.cuisine}${r.cuisine === 'Domača' ? ' hrana' : ''} · ${meters(r.distance)} · ${r.rating.toFixed(1).replace('.', ',')} ★ (${count})</p><p class="status">${r.open ? `<span class="open">Odprto do ${r.close}</span>` : 'Zaprto, odpre jutri ob 10:00'} · doplačilo ${euro(r.price)}</p><div class="detail-actions"><button class="btn" data-action="directions">Pot do lokala</button><button class="btn" data-action="share">Deli</button><button class="btn" data-action="save" aria-pressed="${saved.has(r.id)}">${saved.has(r.id) ? '★ Shranjeno' : '☆ Shrani'}</button></div></div><section class="panel" id="menu-panel" aria-label="Dnevni meni">${menuPanel(r)}</section><section class="panel reviews-panel"><div class="reviews-heading"><h2>MNENJA</h2><button class="link" data-action="all-reviews">Vsa (${count}) →</button></div>${reviewCards(restaurantReviews(r).slice(0, 2))}</section></div><footer class="footer"><button class="btn primary" data-action="write-review">Oddaj mnenje</button></footer></section>`;
+      return `<section class="screen" aria-label="${r.name}"><div class="scroll detail-content"><div class="detail-map" role="group" aria-label="Lokacija lokala ${r.name}"><button class="icon-btn back" data-action="back" aria-label="Nazaj">${icon('back')}</button><span class="map-name">${r.name}</span></div><div class="detail-intro"><h1>${r.name}</h1><p class="meta">${r.cuisine}${r.cuisine === 'Domača' ? ' hrana' : ''} - ${meters(r.distance)} - ${r.rating.toFixed(1).replace('.', ',')} ★ (${count})</p><p class="status">${r.open ? `<span class="open">Odprto do ${r.close}</span>` : 'Zaprto, odpre jutri ob 10:00'} - doplačilo ${euro(r.price)}</p><div class="detail-actions"><button class="btn" data-action="directions">Pot do lokala</button><button class="btn" data-action="share">Deli</button><button class="btn" data-action="save" aria-pressed="${saved.has(r.id)}">${saved.has(r.id) ? '★ Shranjeno' : '☆ Shrani'}</button></div></div><section class="panel" id="menu-panel" aria-label="Dnevni meni">${menuPanel(r)}</section><section class="panel reviews-panel"><div class="reviews-heading"><h2>MNENJA</h2><button class="link" data-action="all-reviews">Vsa (${count}) →</button></div>${reviewCards(restaurantReviews(r).slice(0, 2))}</section></div><footer class="footer"><button class="btn primary" data-action="write-review">Oddaj mnenje</button></footer></section>`;
     }
     function render() {
       mapResize.disconnect();
@@ -498,8 +556,8 @@
       if (desktop.matches) {
         app.querySelector('.screen .search')?.remove();
         if (state.route === 'home') {
-          document.getElementById('home-heading').textContent = state.favorites ? 'Priljubljeni' : state.query.trim() ? 'Rezultati iskanja' : 'Danes · pon 7. 12.';
-          decorateHomeCards();
+          const heading = document.getElementById('home-heading'), top = document.createElement('div');
+          top.className = 'home-top'; heading.before(top); top.append(heading, app.querySelector('.home-footer'));
         }
         if (state.route === 'filters') {
           app.querySelector('.screen').insertAdjacentHTML('beforeend', `<div class="overview-map desktop-map" aria-label="Zemljevid lokalov"><button class="icon-btn locate" data-action="locate" aria-label="Prikaži okolico FRI">${icon('locate')}</button></div>`);
@@ -509,15 +567,12 @@
         if (state.route === 'detail') {
           const map = app.querySelector('.detail-map'); map.classList.add('desktop-map'); app.querySelector('.screen').append(map);
           map.insertAdjacentHTML('beforeend', `<button class="icon-btn locate" data-action="locate" aria-label="Prikaži okolico FRI">${icon('locate')}</button>`);
-          app.querySelector('.detail-content').insertAdjacentHTML('afterbegin', `<button class="desktop-back" data-action="explore">${icon('left')}${countLabel(filteredRestaurants().length).replace(' blizu FRI','')}</button>`);
+          app.querySelector('.detail-content').insertAdjacentHTML('afterbegin', `<button class="desktop-back" data-action="back">${icon('left')}${state.origin === 'home' ? 'Danes' : countLabel(filteredRestaurants().length).replace(' blizu FRI','')}</button>`);
         }
       }
       if (state.route === 'explore') bindDrag();
       mountMap();
-      document.title = state.route === 'detail' ? currentRestaurant().name + ' · Kam na bone?' : 'Kam na bone?';
-    }
-    function decorateHomeCards() {
-      app.querySelector('.home-card[data-id="falafel"] .home-menu')?.insertAdjacentHTML('beforeend','<div class="desktop-dish">Pita s halloumijem <span class="vegi">vegi</span></div>');
+      document.title = state.route === 'detail' ? currentRestaurant().name + ' - Kam na bone?' : 'Kam na bone?';
     }
     function updateFilterCount() {
       if (!desktop.matches || state.route !== 'filters') return;
@@ -543,7 +598,7 @@
     }
     window.addEventListener('popstate', readRoute);
     function updateResults() {
-      if (state.route === 'home') { document.getElementById('home-heading').textContent = state.favorites ? 'Priljubljeni' : state.query.trim() ? 'Rezultati iskanja' : desktop.matches ? 'Danes · pon 7. 12.' : 'Danes - pon 7. 12.'; document.getElementById('home-cards').innerHTML = homeCards(); if (desktop.matches) decorateHomeCards(); }
+      if (state.route === 'home') { document.getElementById('home-heading').textContent = homeHeading(); document.getElementById('home-cards').innerHTML = homeCards(); }
       if (state.route === 'explore') { const list = filteredRestaurants(); document.getElementById('results-count').textContent = countLabel(list.length); document.getElementById('results-list').innerHTML = resultCards(list); document.querySelectorAll('.map-pin').forEach(pin => { pin.hidden = !list.some(r => r.id === pin.dataset.id); }); }
       const clear = document.querySelector('.clear'); if (clear) clear.hidden = !state.query;
       updateMapMarkers();
@@ -559,7 +614,7 @@
       app.querySelectorAll('.screen, .desktop-header').forEach(el => { el.inert = true; });
       const r = currentRestaurant();
       const layer = document.createElement('div'); layer.className = 'modal-layer';
-      layer.innerHTML = `<section class="modal ${kind === 'all' ? 'all-reviews' : ''}" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="sheet-handle" aria-hidden="true"></div><header class="modal-header"><div><h1 id="modal-title">${kind === 'all' ? 'Mnenja' : 'Oddaj mnenje'}</h1><p class="meta">${r.name} · ${kind === 'all' ? r.rating.toFixed(1).replace('.', ',') + ' ★' : 'danes'}</p></div><button class="icon-btn" data-action="close-modal" aria-label="Zapri">${icon('close')}</button></header>${kind === 'all' ? `<p class="meta">Prikazana vzorčna mnenja in tvoja mnenja.</p>${reviewCards(restaurantReviews(r))}<button class="btn primary" data-action="write-review">Oddaj mnenje</button>` : `<form class="review-form"><div id="review-stars">${starPicker(state.reviewRating,'review-rating')}</div><p class="rating-caption" id="rating-caption">${ratingCaption()}</p><input class="field" id="review-name" aria-label="Tvoje ime" placeholder="Tvoje ime" value="${esc(state.reviewName)}" maxlength="60" autocomplete="given-name" required><div class="textarea-wrap"><textarea class="field" id="review-text" aria-label="Mnenje (neobvezno)" placeholder="Napiši par besed (neobvezno)" maxlength="280">${esc(state.reviewText)}</textarea><span class="counter"><span id="char-count">${state.reviewText.length}</span> / 280</span></div><button class="btn primary submit" type="submit">Oddaj mnenje</button></form>`}</section>`;
+      layer.innerHTML = `<section class="modal ${kind === 'all' ? 'all-reviews' : ''}" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="sheet-handle" aria-hidden="true"></div><header class="modal-header"><div><h1 id="modal-title">${kind === 'all' ? 'Mnenja' : 'Oddaj mnenje'}</h1><p class="meta">${r.name} - ${kind === 'all' ? r.rating.toFixed(1).replace('.', ',') + ' ★' : 'danes'}</p></div><button class="icon-btn" data-action="close-modal" aria-label="Zapri">${icon('close')}</button></header>${kind === 'all' ? `<p class="meta">Prikazana vzorčna mnenja in tvoja mnenja.</p>${reviewCards(restaurantReviews(r))}<button class="btn primary" data-action="write-review">Oddaj mnenje</button>` : `<form class="review-form"><div id="review-stars">${starPicker(state.reviewRating,'review-rating')}</div><p class="rating-caption" id="rating-caption">${ratingCaption()}</p><input class="field" id="review-name" aria-label="Tvoje ime" placeholder="Tvoje ime" value="${esc(state.reviewName)}" maxlength="60" autocomplete="given-name" required><div class="textarea-wrap"><textarea class="field" id="review-text" aria-label="Mnenje (neobvezno)" placeholder="Napiši par besed (neobvezno)" maxlength="280">${esc(state.reviewText)}</textarea><span class="counter"><span id="char-count">${state.reviewText.length}</span> / 280</span></div><button class="btn primary submit" type="submit">Oddaj mnenje</button></form>`}</section>`;
       layer.addEventListener('click', event => { if (event.target === layer) closeModal(); });
       app.append(layer);
       layer.querySelector('[data-action="close-modal"]').focus({preventScroll: true});
@@ -577,14 +632,27 @@
     app.addEventListener('click', async event => {
       const button = event.target.closest('[data-action]'); if (!button || button.disabled) return;
       const action = button.dataset.action;
-      if (action === 'home' || action === 'explore') { state.favorites = false; navigate(action); }
-      else if (action === 'favorites') { state.favorites = true; navigate('home'); }
+      if (action === 'home' || action === 'explore') navigate(action);
+      else if (action === 'toggle-card') {
+        const id = button.dataset.id, card = button.closest('.home-card'), open = !state.expanded.has(id);
+        if (open) state.expanded.add(id); else state.expanded.delete(id);
+        card.classList.toggle('is-expanded', open); button.setAttribute('aria-expanded', open); card.querySelector('.home-menu').hidden = !open;
+      }
+      else if (action === 'fav') {
+        const id = button.dataset.id, name = restaurants.find(r => r.id === id).name;
+        if (saved.has(id)) saved.delete(id); else saved.add(id);
+        persist('saved', [...saved]);
+        document.getElementById('home-cards').innerHTML = homeCards();
+        app.querySelector(`.fav[data-id="${id}"]`)?.focus({preventScroll: true});
+        app.querySelector(`.home-card[data-id="${id}"], .board-row[data-id="${id}"]`)?.scrollIntoView({block: 'nearest'});
+        toast(saved.has(id) ? `${name} je med priljubljenimi.` : `${name} je odstranjen iz priljubljenih.`);
+      }
       else if (action === 'restaurant') navigate('detail', button.dataset.id);
       else if (action === 'back') navigate(state.origin);
       else if (action === 'filters') navigate('filters');
       else if (action === 'close-filters') navigate(state.filterOrigin);
       else if (action === 'clear-search') { state.query = ''; document.getElementById('search').value = ''; updateResults(); document.getElementById('search').focus(); }
-      else if (action === 'clear-all') { state.query = ''; state.favorites = false; state.applied = null; state.sort = ''; render(); }
+      else if (action === 'clear-all') { state.query = ''; state.applied = null; state.sort = ''; render(); }
       else if (action === 'surprise') { const list = filteredRestaurants().filter(r => r.open); if (!list.length) return toast('Ni odprtih lokalov za izbrane filtre.'); navigate('detail', list[Math.floor(Math.random()*list.length)].id); toast('Danes poskusi: ' + currentRestaurant().name); }
       else if (action === 'expand-map') { state.expandedMap = !state.expandedMap; document.querySelector('.results-sheet').classList.toggle('expanded', state.expandedMap); button.setAttribute('aria-expanded', state.expandedMap); }
       else if (action === 'locate') { state.expandedMap = false; document.querySelector('.results-sheet')?.classList.remove('expanded'); document.querySelector('.drag-handle')?.setAttribute('aria-expanded', 'false'); liveMap?.setView(desktop.matches ? [46.0488,14.4704] : fri, 16, {animate:false, reset:true}); toast('Prikazana je okolica FRI.'); }
@@ -605,7 +673,7 @@
       else if (action === 'directions') { const r = currentRestaurant(); window.open('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(r.name + ', ' + r.address) + '&travelmode=walking', '_blank', 'noopener,noreferrer'); }
       else if (action === 'share') {
         const r = currentRestaurant(), url = location.href;
-        try { if (navigator.share) await navigator.share({title: r.name + ' · Kam na bone?', url}); else { await navigator.clipboard.writeText(url); toast('Povezava je kopirana.'); } }
+        try { if (navigator.share) await navigator.share({title: r.name + ' - Kam na bone?', url}); else { await navigator.clipboard.writeText(url); toast('Povezava je kopirana.'); } }
         catch (error) { if (error.name !== 'AbortError') { const field = document.createElement('textarea'); field.value = url; app.append(field); field.select(); const copied = document.execCommand('copy'); field.remove(); toast(copied ? 'Povezava je kopirana.' : 'Povezavo lahko kopiraš iz naslovne vrstice.'); } }
       }
       else if (action === 'write-review') openModal('write');
