@@ -429,7 +429,7 @@
     let liveMap, markerLayer, mapView;
     const mapResize = new ResizeObserver(() => liveMap?.invalidateSize({pan: false}));
     function desktopHeader() {
-      return `<header class="desktop-header"><button class="desktop-brand" data-action="home">Kam na bone?</button>${searchBox()}<nav aria-label="Glavna navigacija"><button data-action="home" ${state.route === 'home' ? 'aria-current="page"' : ''}>Danes</button><button data-action="explore" ${state.route !== 'home' ? 'aria-current="page"' : ''}>Zemljevid</button></nav></header>`;
+      return `<header class="desktop-header"><button class="desktop-brand" data-action="home">Kam na bone?</button>${searchBox()}<nav aria-label="Glavna navigacija"><button data-action="home" ${state.route === 'home' ? 'aria-current="page"' : ''}>Seznam</button><button data-action="explore" ${state.route !== 'home' ? 'aria-current="page"' : ''}>Zemljevid</button></nav></header>`;
     }
     function mountMap() {
       if (!window.L || liveMap) return;
@@ -567,7 +567,7 @@
         if (state.route === 'detail') {
           const map = app.querySelector('.detail-map'); map.classList.add('desktop-map'); app.querySelector('.screen').append(map);
           map.insertAdjacentHTML('beforeend', `<button class="icon-btn locate" data-action="locate" aria-label="Prikaži okolico FRI">${icon('locate')}</button>`);
-          app.querySelector('.detail-content').insertAdjacentHTML('afterbegin', `<button class="desktop-back" data-action="back">${icon('left')}${state.origin === 'home' ? 'Danes' : countLabel(filteredRestaurants().length).replace(' blizu FRI','')}</button>`);
+          app.querySelector('.detail-content').insertAdjacentHTML('afterbegin', `<button class="desktop-back" data-action="back">${icon('left')}${state.origin === 'home' ? 'Seznam' : countLabel(filteredRestaurants().length).replace(' blizu FRI','')}</button>`);
         }
       }
       if (state.route === 'explore') bindDrag();
