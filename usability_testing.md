@@ -5,21 +5,21 @@ dubi 2 test subjecta za proitotip
 - uporabnik A)  Kje je celoten menu? Prikazan je samo za 3 dni (včeraj, danes, jutri). (Porabljen čas: 12s, SEQ: 5)
 - uporabnik B)  Meni dneva je že prikazan, zakaj ne morem iskati tudi po hrani? Samo po lokaciji se da (Porabljen čas: 42s, SEQ: 3)
 - uporabnik C)  / (Porabljen čas: 5s, SEQ: 7)
-- uporabnik D) Predlaga zemljevid na prvi strani; uporabniki ne vedo, da zemljevid obstaja. (Porabljen čas: 11s, SEQ: 7)
+- uporabnik D) Predlaga zemljevid na prvi strani; uporabniki ne vedo, da zemljevid obstaja. (Porabljen čas: 14s, SEQ: 7)
 - uporabnik E) Ni takoj videl menija; šel je gledati mnenja. (Porabljen čas: 17s, SEQ: 7)
 
 2. task -> Izbere restavracijo, ki ustreza filtrom (pričakovano: 40s)
 - uporabnik A) / (Porabljen čas: 9s, SEQ: 7)
 - uporabnik B) / (Porabljen čas: 16s, SEQ: 7)
 - uporabnik C) ne snappa za ceno in ponastavi filtre (Porabljen čas: 40s, SEQ: 5)
-- uporabnik D) Veganska hrana je omejitev, ne tip hrane; jasno pokazati, kje se nastavi omejitev. (Porabljen čas: 13s, SEQ: 7)
+- uporabnik D) cena ne snappa na najblizjo vrednost (npr veckratnik 5), velik casa je porabu na nastavljanju tocne cene. (Porabljen čas: 27s, SEQ: 7)
 - uporabnik E) Predlog: snapping pri rdečem location indicatorju v ospredju; težko brisanje filtrov. (Porabljen čas: 62s, SEQ: 6)
 
 3. task -> Najdena restavracija, oddano mnenje in dodano med priljubljene (pričakovano: 60s) 
 - uporabnik A) zakaj je privzeto na 4 zvezdice? Pričakoval bi, da morem eksplicitno nastaviti št. zvezdic (Porabljen čas: 13s, SEQ: 6)
 - uporabnik B) / (Porabljen čas: 11s, SEQ: 7)
 - uporabnik C) razišči je confusing -> zemljevid, zemljevid malo večji, ko skrolaš se zmanjša, skrollal bi samo po mnenju, oddaj mnenje vredu pač, imena ne bi pisal, jutri včeraj so premali gumbi, uno gor potegneš ne dela tk ko bi pričakval. (Porabljen čas: 42s, SEQ: 4)
-- uporabnik D) Ni bilo naslova lokacije; predlaga iskanje po ulicah. Za prihodnje teste: bolj jasno predstaviti taske (exact wording). (Porabljen čas: 45s, SEQ: 4)
+- uporabnik D) Ni bilo naslova lokacije; predlaga iskanje po ulicah. Za prihodnje teste: bolj jasno predstaviti taske (exact wording - by borut sicr ampk ajde). Veganska hrana je omejitev, ne tip hrane; jasno pokazati, kje se nastavi omejitev (Porabljen čas: 75s, SEQ: 4)
 - uporabnik E) Task ni bil rešen pravilno. Filtri pri zemljevidu niso dovolj vidni; šel je nazaj na filtre na 1. strani. Ni našel pravilne restavracije; ni mogel iskati po lokaciji, lokacija na zemljevidu ni bila vidna. (Porabljen čas: 93s, SEQ: 5)
 
 ## Questrions
