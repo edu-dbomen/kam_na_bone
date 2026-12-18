@@ -1,0 +1,7 @@
+1. [X]24s studentski dom restavracija: imeni lokalov, zemljevid.
+2. [X]5s klikne na lokal iz zemljevida
+3. [X]1s vidi na levi
+4. [] ne pise
+5. [X]5s zraven pise ob jedeh
+6. [X]15s imeni lokalov in poisces
+7. [X]10s imeni lokalov in poisces. Informacija je na karticah

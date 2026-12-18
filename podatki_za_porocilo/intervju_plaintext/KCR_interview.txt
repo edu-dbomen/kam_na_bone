@@ -1,0 +1,80 @@
+Kako pogosto ješ na bone? Imaš nameščeno aplikacijo Študentska prehrana?
+- vsak dan, ja.
+
+Pomisli na zadnjič, ko si šel/šla jest na bon. Kako si izbral/-a lokal?
+- glede na bližino, že poznam.
+
+Si kaj preveril/-a pred odhodom? Kje: v aplikaciji, na spletni strani, drugje?
+- Da, jedilnik v aplikaciji.
+
+Kaj moraš vedeti, da se odločiš za lokal?
+- Ceno doplačila, lokacijo in ponudbo. Zanimajo me tudi mnenja.
+
+Kako izločiš lokale, ki ne pridejo v poštev?
+- Glede na razdaljo in jedilnik.
+
+Kako izbiraš, ko si v delu mesta, ki ga ne poznaš?
+- Pogledam Google Reviews.
+
+Kakšno informacijo si kdaj iskal/-a, pa je nisi našel/našla?
+- Ocene študentov.
+
+Spletna stran: Kdaj si nazadnje uporabil/-a spletno stran Študentske prehrane? Kaj si iskal/-a?
+- Pred enim tednom. Med vajami sem preveril jedilnik.
+
+V katerih primerih uporabiš stran namesto aplikacije (npr. na računalniku, na tujem ali novem telefonu, brez prostora za aplikacijo)?
+- Ko sem na računalniku.
+
+Kaj na strani narediš drugače kot v aplikaciji? Kaj ti na strani manjka v primerjavi z aplikacijo?
+- Uporabniška izkušnja ima velik friction. Manjka predvsem oddaja mnenja, iskanje mi ni všeč, ne morem iskati po lokaciji.
+
+Povej mi za primer, ko na strani česa nisi našel. Kaj si naredil/-a potem?
+- Zanimala me je restavracija v bližini Ekonomske fakultete. Šel sem na Google.
+
+Če strani ne uporabljaš: kaj te je odvrnilo? Kdaj si jo nazadnje odprl/-a?
+- Iskanje.
+
+Druga orodja: Ali za iskanje lokalov poleg aplikacije uporabljaš še kakšno drugo stran/aplikacijo? Zakaj prav to?
+- Google. Ker ima veliko podatkov.
+
+Kaj tam najdeš, česar na strani Študentske prehrane ne?
+- Zemljevid in mnenja.
+
+Te kaj pri tem orodju moti? Se ti zdi, da mu kaj manjka?
+- Ni namenjen študentom.
+
+Mnenja: Ali bereš ocene lokalov, npr. na Googlu? Čemu zaupaš in čemu ne?
+- Da, berem, vendar niso od študentov, zato niso čisto relevantna.
+
+Si kdaj sam/-a napisal/-a oceno? Kaj te je k temu spodbudilo ali ustavilo?
+- Ne. Študentska prehrana tega ne omogoča.
+
+Zaključek: Če bi lahko pri iskanju lokala na spletni strani spremenil/-a eno stvar, kaj bi to bilo?
+- Iskalnik.
+
+
+-------------------------------------------------------
+
+1.  Najdi lokal blizu svoje fakultete, ki je zdaj odprt.
+1 min (Google: lokal blizu fakultete za druzbene vede UL s studentsko prehrano)
+
+2.  Ugotovi, kaj imajo danes za kosilo v lokalu [X].
+15s (Iskalnik na Študentski prehrani)
+
+
+3.  Ugotovi, ali je lokal [X] odprt ob vikendih.
+13s (Študentska prehrana)
+
+4.  Ugotovi, ali lahko kosilo iz lokala [X] naročiš na dom.
+1 min. (Google: Gostilnica in pizzerija Kratochwill takeout?)
+
+5.  Prijatelj je vegetarijanec in ne želi doplačati več kot 2 EUR. Najdi lokal zanj.
+DNF (Google: vegetarian food Ljubljana max 2 euro student bon)
+
+6.  Med lokaloma [X] in [Y] izberi tistega, ki ga študenti bolje ocenjujejo.
+40s. (Rating Novi Shanghai vs Joe Penas - Tripadvisor)
+
+7.  Brez prenosa aplikacije ugotovi, ali je lokal [X] danes odprt in koliko doplačaš.
+20s. Študentska prehrana.
+
+Komentar uporabnika: velik friction, da moram uporabiti hkrati Google AI mode in Študentsko prehrano!
