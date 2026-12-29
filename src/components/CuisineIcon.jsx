@@ -16,12 +16,9 @@ export const PATHS = {
   'Indijska': 'M18 7c1 8-5 13-14 13 6-2 8-6 8-11a3 3 0 0 1 6-2zM15 6c0-2 1-3.5 3-3.5', // chilli
   'Morska hrana': 'M2 12c3-5 10-7 15-1l4-4v10l-4-4c-5 6-12 4-15-1zM7 11h.01', // fish
   'Solate': 'M3 12h18a9 9 0 0 1-18 0zM6 12c-1.5-3.5 1-6 4-5 1-4 6-4 6 0 3 0 3.5 3 2 5', // salad bowl
-  'Veganska': 'M5 19C4 9 10 4 20 4c0 10-5 16-15 15zM3 21 14 10', // leaf
-  'Zajtrk': 'M4 9h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h2a2.5 2.5 0 0 1 0 5h-2M8 3v3m4-3v3', // cup
   'Hitra hrana': 'M6 10h12l-1.5 11h-9zM8 10V4m4 6V3m4 7V5', // fries
 };
 
 export default function CuisineIcon({ type }) {
-  if (!PATHS[type]) return null;
   return <svg className="icon cuisine-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={PATHS[type]} /></svg>;
 }

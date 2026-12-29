@@ -1,10 +1,9 @@
 // The map screen: a map with a list of restaurants underneath (beside it on desktop).
 import { useRef, useState } from 'react';
 import { useApp } from '../AppContext.js';
-import { classes, euro, findRestaurants, meters, NO_FILTERS, nullIfEmpty, plural, sortRestaurants } from '../lib.js';
-import CuisineIcon from './CuisineIcon.jsx';
+import { classes, euro, findRestaurants, meters, NO_FILTERS, plural, sortRestaurants } from '../lib.js';
 import RestaurantMap from './RestaurantMap.jsx';
-import { FavouritesTitle, FilterButton, Icon, MatchedDishes, NoResults, OpenStatus, SearchBox } from './ui.jsx';
+import { FavouritesTitle, FilterButton, Icon, MatchedDishes, NoResults, SearchBox, TypeAndStatus } from './ui.jsx';
 
 const DISTANCES = [100, 500, 1000, 2000, 5000];
 
@@ -16,11 +15,6 @@ export default function Explore() {
   const list = sortRestaurants(findRestaurants(query, filters), sort, saved);
   const favourites = list.filter(r => saved.includes(r.id));
   const others = list.filter(r => !saved.includes(r.id));
-  const distance = filters?.distance ?? NO_FILTERS.distance;
-
-  function changeDistance(value) {
-    setFilters(nullIfEmpty({ ...(filters ?? NO_FILTERS), distance: value }));
-  }
 
   return (
     <section className="screen explore" aria-label="Razišči lokale">
@@ -33,8 +27,9 @@ export default function Explore() {
       <div className="map-toolbar">
         <button className="map-tool home" aria-label="Domov" onClick={() => navigate('home')}><Icon name="home" /></button>
         <FilterButton className="map-tool" />
-        <label className={classes('map-tool distance', distance < NO_FILTERS.distance && 'active')}>
-          <select aria-label="Največja razdalja" value={distance} onChange={e => changeDistance(Number(e.target.value))}>
+        <label className={classes('map-tool distance', filters.distance < NO_FILTERS.distance && 'active')}>
+          <select aria-label="Največja razdalja" value={filters.distance}
+            onChange={e => setFilters({ ...filters, distance: Number(e.target.value) })}>
             {DISTANCES.map(d => <option key={d} value={d}>{meters(d)}</option>)}
           </select>
         </label>
@@ -97,7 +92,7 @@ function ResultCard({ restaurant: r, onHover }) {
       onMouseEnter={() => onHover(r.id)} onMouseLeave={() => onHover(null)}>
       <div>
         <h3>{r.name}</h3>
-        <div className="meta"><CuisineIcon type={r.cuisine} />{r.cuisine} - <OpenStatus restaurant={r} /></div>
+        <div className="meta"><TypeAndStatus restaurant={r} /></div>
         <MatchedDishes restaurant={r} />
       </div>
       <div className="right">

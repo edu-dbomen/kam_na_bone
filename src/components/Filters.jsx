@@ -1,24 +1,29 @@
 // The filters screen. Every change applies at once, so the X, the button and the browser's back all just close the screen.
 // On desktop it is a sidebar next to the list or the map, whichever it was opened from.
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useApp } from '../AppContext.js';
 import { CUISINES, DIETS } from '../data.js';
-import {
-  euro, findRestaurants, homeHeading, MAX_PRICE, meters, NO_FILTERS, nullIfEmpty, plural, toggleItem,
-} from '../lib.js';
+import { euro, findRestaurants, homeHeading, MAX_PRICE, meters, NO_FILTERS, plural, toggleItem } from '../lib.js';
 import CuisineIcon from './CuisineIcon.jsx';
+import RangeSlider from './RangeSlider.jsx';
 import RestaurantList from './RestaurantList.jsx';
 import RestaurantMap from './RestaurantMap.jsx';
 import { Icon, StarPicker } from './ui.jsx';
 
-// The distance slider is not linear: 100–500 m takes the first 42 %, 500 m–1 km the next 18 %, 1–5 km the rest.
-const sliderFromDistance = m => (m <= 500 ? (m - 100) / 400 * 42 : m <= 1000 ? 42 + (m - 500) / 500 * 18 : 60 + (m - 1000) / 4000 * 40);
-function distanceFromSlider(p) {
-  const m = p <= 42 ? 100 + p / 42 * 400 : p <= 60 ? 500 + (p - 42) / 18 * 500 : 1000 + (p - 60) / 40 * 4000;
-  return Math.round(m / 50) * 50;
+// The distance slider is not linear: short distances get more room.
+// Position 0 on the slider is 100 m, 42 is 500 m, and so on.
+const POSITIONS = [0, 42, 60, 100];
+const METRES = [100, 500, 1000, 5000];
+
+function convert(value, from, to) {
+  const i = Math.max(1, from.findIndex(end => value <= end));
+  return to[i - 1] + (value - from[i - 1]) / (from[i] - from[i - 1]) * (to[i] - to[i - 1]);
 }
 
-const DISTANCE_STOPS = [100, 500, 1000, 5000].map(m => ({ at: sliderFromDistance(m), label: meters(m) }));
+const sliderFromDistance = metres => convert(metres, METRES, POSITIONS);
+const distanceFromSlider = position => Math.round(convert(position, POSITIONS, METRES) / 50) * 50; // to the nearest 50 m
+
+const DISTANCE_STOPS = METRES.map(m => ({ at: sliderFromDistance(m), label: meters(m) }));
 const PRICE_STOPS = [
   { at: 0, label: 'brez' }, { at: 1, label: '1 €' }, { at: 2, label: '2 €' }, { at: 3, label: '3 €' },
   { at: MAX_PRICE, label: euro(MAX_PRICE) },
@@ -27,14 +32,13 @@ const PRICE_STOPS = [
 const priceText = p => (p >= MAX_PRICE ? 'brez omejitve' : p <= 0 ? 'brez doplačila' : 'do ' + euro(p));
 
 export default function Filters() {
-  const { desktop, route, navigate, query, filters, setFilters } = useApp();
+  const { desktop, route, navigate, query, filters: f, setFilters } = useApp();
   const [dietsOpen, setDietsOpen] = useState(false);
   const besideList = desktop && route.from === 'home';
-  const f = filters ?? NO_FILTERS; // what the form shows
+  const results = findRestaurants(query, f);
 
-  function change(changes) {
-    setFilters(nullIfEmpty({ ...f, ...changes }));
-  }
+  const close = () => navigate(route.from);
+  const change = changes => setFilters({ ...f, ...changes });
 
   function changeDistance(position, usingKeys) {
     let distance = distanceFromSlider(position);
@@ -43,18 +47,14 @@ export default function Filters() {
     change({ distance });
   }
 
-  const close = () => navigate(route.from);
-
-  const results = findRestaurants(query, f);
-
   return (
     <section className="screen" aria-label="Filtri">
       <header className="filter-header">
-        {desktop
-          ? <button className="icon-btn" onClick={close}><Icon name="close" />Skrij filtre</button>
-          : <button className="icon-btn" onClick={close} aria-label="Zapri filtre"><Icon name="close" /></button>}
+        <button className="icon-btn" onClick={close} aria-label={desktop ? undefined : 'Zapri filtre'}>
+          <Icon name="close" />{desktop && 'Skrij filtre'}
+        </button>
         <h1>Filtri</h1>
-        <button className="link" onClick={() => change(NO_FILTERS)}>Ponastavi</button>
+        <button className="link" onClick={() => setFilters(NO_FILTERS)}>Ponastavi</button>
       </header>
 
       <div className="scroll filter-content">
@@ -128,7 +128,7 @@ export default function Filters() {
         </button>
       </footer>
 
-      {desktop && besideList && (
+      {besideList && (
         <section className="filter-results scroll home-content" aria-label="Seznam lokalov">
           <div className="home-top">
             <h2>{homeHeading(query)}</h2>
@@ -143,29 +143,5 @@ export default function Filters() {
         </div>
       )}
     </section>
-  );
-}
-
-const SNAP = 0.03; // how close to a label the dot snaps to it, as a share of the slider's length
-
-// A slider from 0 to `max` with labels under it. Each label is centred under the dot's position for that value.
-function RangeSlider({ id, max, step, stops, value, text, onChange }) {
-  const usingKeys = useRef(false); // arrow keys don't snap, or they could never leave a label
-
-  function input(e) {
-    const position = Number(e.target.value);
-    const stop = !usingKeys.current && stops.find(s => Math.abs(s.at - position) <= SNAP * max);
-    onChange(stop ? stop.at : position, usingKeys.current);
-  }
-
-  return (
-    <div className="range-wrap">
-      <input type="range" id={id} min="0" max={max} step={step} value={value} aria-valuetext={text}
-        style={{ '--at': value / max }} onChange={input}
-        onKeyDown={() => { usingKeys.current = true; }} onPointerDown={() => { usingKeys.current = false; }} />
-      <div className="range-labels" aria-hidden="true">
-        {stops.map(s => <span key={s.label} style={{ '--at': s.at / max }}>{s.label}</span>)}
-      </div>
-    </div>
   );
 }

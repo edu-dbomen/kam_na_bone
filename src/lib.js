@@ -1,13 +1,14 @@
 import { restaurants } from './data.js';
 
 export const MAX_PRICE = 3.81;
+// What the filters look like when nothing is filtered.
 export const NO_FILTERS = { cuisines: [], distance: 5000, price: MAX_PRICE, rating: 0, open: false, benefits: false, diets: [] };
 
 // ---- Formatting ----
 
 export const euro = value => value.toFixed(2).replace('.', ',') + ' €';
 export const meters = value => (value < 1000 ? `${value} m` : `${(value / 1000).toLocaleString('sl-SI')} km`);
-// Every place is in Ljubljana, so we show only the street or district.
+// Every place is in Ljubljana, so we leave the city out.
 export const street = r => r.address.replace(/, Ljubljana$/, '');
 export const classes = (...names) => names.filter(Boolean).join(' ');
 
@@ -49,10 +50,7 @@ export function matchingDishes(r, query) {
   });
 }
 
-// `filters` is null when nothing is filtered.
-export function passesFilters(r, filters) {
-  if (!filters) return true;
-  const f = filters;
+export function passesFilters(r, f) {
   return (f.cuisines.length === 0 || f.cuisines.some(c => r.tags.includes(c)))
     && r.distance <= f.distance
     && r.price <= f.price
@@ -64,13 +62,9 @@ export function passesFilters(r, filters) {
 
 // How many filter choices differ from NO_FILTERS (shown as the badge on the Filtri button).
 export function activeFilterCount(f) {
-  if (!f) return 0;
   return f.cuisines.length + f.diets.length
     + (f.distance < NO_FILTERS.distance) + (f.price < MAX_PRICE) + (f.rating > 0) + f.open + f.benefits;
 }
-
-// Store "no filters" as null so `filters ? ... : ...` checks stay simple.
-export const nullIfEmpty = f => (activeFilterCount(f) ? f : null);
 
 export const findRestaurants = (query, filters) =>
   restaurants.filter(r => matchesQuery(r, query) && passesFilters(r, filters));
@@ -86,4 +80,5 @@ export function sortRestaurants(list, sort, saved) {
   return [...list].sort(compare);
 }
 
+// Adds the item to the list, or removes it if it is already there.
 export const toggleItem = (list, item) => (list.includes(item) ? list.filter(x => x !== item) : [...list, item]);

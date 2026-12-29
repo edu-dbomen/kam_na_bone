@@ -1,22 +1,23 @@
 // One restaurant: map, info, the day's menu and reviews.
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { useApp } from '../AppContext.js';
-import { dayLabel, dayName, FIRST_DAY, LAST_DAY, menuFor, restaurants, sampleReviews } from '../data.js';
-import { euro, meters, plural, street } from '../lib.js';
+import { dayLabel, dayName, LAST_DAY, menuFor, restaurants, sampleReviews } from '../data.js';
+import { euro, findRestaurants, meters, plural, street } from '../lib.js';
 import CuisineIcon from './CuisineIcon.jsx';
 import RestaurantMap from './RestaurantMap.jsx';
 import ReviewDialog from './ReviewDialog.jsx';
 import { DishName, Icon, OpenStatus } from './ui.jsx';
 
-const REVIEWS_PER_PAGE = 4;
-
 export default function Detail({ id }) {
-  const { desktop, route, navigate, saved, toggleSaved, reviews, addReview, showToast } = useApp();
+  const { desktop, route, navigate, query, filters, saved, toggleSaved, reviews, addReview, showToast } = useApp();
   const [writingReview, setWritingReview] = useState(false);
   const r = restaurants.find(x => x.id === id);
   const isSaved = saved.includes(id);
-  const myReviews = reviews[id] ?? [];
-  const goBack = () => navigate(route.from ?? 'home');
+  const goBack = () => navigate(route.from);
+
+  // The map keeps showing only the search results, plus this restaurant if it is not one of them.
+  const results = findRestaurants(query, filters);
+  const onMap = results.includes(r) ? results : [...results, r];
 
   async function share() {
     const url = location.href;
@@ -35,7 +36,7 @@ export default function Detail({ id }) {
   const map = (
     <div className={desktop ? 'detail-map desktop-map' : 'detail-map'}>
       {/* Clicking the map closes the restaurant and stays on the map, wherever it was opened from. */}
-      <RestaurantMap restaurants={restaurants} selectedId={id} onDeselect={() => navigate('explore')} />
+      <RestaurantMap restaurants={onMap} selectedId={id} onDeselect={() => navigate('explore')} />
       {!desktop && <button className="icon-btn back" aria-label="Nazaj" onClick={goBack}><Icon name="back" /></button>}
     </div>
   );
@@ -64,7 +65,7 @@ export default function Detail({ id }) {
           <div className="detail-actions">
             <a className="btn" href={directionsUrl} target="_blank" rel="noreferrer">Pot do lokala</a>
             <button className="btn" onClick={share}>Deli</button>
-            <button className="btn save" aria-pressed={isSaved} onClick={() => toggleSaved(r)}>
+            <button className="btn save" aria-pressed={isSaved} onClick={() => toggleSaved(id)}>
               <Icon name="star" />{isSaved ? 'Priljubljen' : 'Shrani'}
             </button>
           </div>
@@ -74,7 +75,7 @@ export default function Detail({ id }) {
           <DayMenu restaurant={r} />
         </section>
         <section className="panel reviews-panel" aria-label="Mnenja">
-          <Reviews list={[...myReviews, ...sampleReviews(r)]} />
+          <Reviews list={[...(reviews[id] ?? []), ...sampleReviews(r)]} />
         </section>
       </div>
 
@@ -95,14 +96,14 @@ export default function Detail({ id }) {
   );
 }
 
-// The menu of one day. The arrows go through the days, from FIRST_DAY to LAST_DAY.
+// The menu of one day. The arrows go through the week, from today (0) to LAST_DAY.
 function DayMenu({ restaurant }) {
-  const [day, setDay] = useState(0); // 0 = today
+  const [day, setDay] = useState(0);
   return (
     <>
       <div className="day-nav">
-        <button className="link" aria-label="Prejšnji dan" disabled={day === FIRST_DAY} onClick={() => setDay(day - 1)}>
-          <Icon name="left" />{day > FIRST_DAY && dayName(day - 1)}
+        <button className="link" aria-label="Prejšnji dan" disabled={day === 0} onClick={() => setDay(day - 1)}>
+          <Icon name="left" />{day > 0 && dayName(day - 1)}
         </button>
         <span className="day-label" role="status">{dayLabel(day)}</span>
         <button className="link" aria-label="Naslednji dan" disabled={day === LAST_DAY} onClick={() => setDay(day + 1)}>
@@ -116,29 +117,14 @@ function DayMenu({ restaurant }) {
   );
 }
 
-// Shows a few reviews and loads more when you scroll to the end of the list.
 function Reviews({ list }) {
-  const [shown, setShown] = useState(REVIEWS_PER_PAGE);
-  const end = useRef(null); // an empty element after the last shown review
-
-  useEffect(() => {
-    if (!end.current) return; // everything is shown
-    const observer = new IntersectionObserver(
-      entries => { if (entries[0].isIntersecting) setShown(n => n + REVIEWS_PER_PAGE); },
-      // Start loading a bit before the end comes into view.
-      { root: end.current.closest('.scroll'), rootMargin: '0px 0px 240px 0px' },
-    );
-    observer.observe(end.current);
-    return () => observer.disconnect();
-  }, [shown]);
-
   return (
     <>
       <div className="reviews-heading">
         <h2>MNENJA</h2>
         <span className="reviews-count">{plural(list.length, ['mnenje', 'mnenji', 'mnenja', 'mnenj'])}</span>
       </div>
-      {list.slice(0, shown).map((review, i) => (
+      {list.map((review, i) => (
         <article key={i} className="review">
           <div className="review-meta">
             <strong>{review.name}</strong> - {review.when}{' '}
@@ -149,7 +135,6 @@ function Reviews({ list }) {
           {review.text && <p>{review.text}</p>}
         </article>
       ))}
-      {shown < list.length && <div ref={end} />}
     </>
   );
 }

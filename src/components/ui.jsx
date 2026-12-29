@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { useApp } from '../AppContext.js';
 import { activeFilterCount, classes, matchingDishes } from '../lib.js';
+import CuisineIcon from './CuisineIcon.jsx';
 
 // The star that marks favourites. The map pins use this path too.
 export const STAR = 'M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3-5.6-3.1-5.6 3.1 1.2-6.3L3 9.6l6.3-.8z';
@@ -81,7 +82,7 @@ export function FavButton({ restaurant }) {
   const { saved, toggleSaved } = useApp();
   const isSaved = saved.includes(restaurant.id);
   return (
-    <button className="fav" aria-pressed={isSaved} onClick={() => toggleSaved(restaurant)}
+    <button className="fav" aria-pressed={isSaved} onClick={() => toggleSaved(restaurant.id)}
       aria-label={`${isSaved ? 'Odstrani iz priljubljenih' : 'Dodaj med priljubljene'}: ${restaurant.name}`}>
       <Icon name="star" />
     </button>
@@ -94,8 +95,13 @@ export function FavouritesTitle() {
 
 // Kept short so it fits on a card. `opens` is e.g. "danes ob 13:00" or "jutri ob 10:00".
 export function OpenStatus({ restaurant: { open, closes, opens } }) {
-  if (open) return <span className="open">{closes ? `odprto do ${closes}` : 'odprto 24 ur'}</span>;
+  if (open) return <span className="open">odprto do {closes}</span>;
   return opens.startsWith('danes ob ') ? opens.replace('danes ob', 'zaprto do') : `odpre ${opens}`;
+}
+
+// The line under a restaurant's name, e.g. "Pica - odprto do 22:00".
+export function TypeAndStatus({ restaurant }) {
+  return <><CuisineIcon type={restaurant.cuisine} />{restaurant.cuisine} - <OpenStatus restaurant={restaurant} /></>;
 }
 
 export function DishName({ dish }) {

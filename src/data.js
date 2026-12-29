@@ -18,7 +18,6 @@ const DISHES = {
   'Pica': [dish('Pica klasika', 'juha, solata'), dish('Pica z zelenjavo', 'juha, solata', true), dish('Pica s šunko in gobami', 'solata'), dish('Pica margerita', 'solata', true), dish('Pica s tuno', 'solata'), dish('Pica štirje siri', 'solata', true)],
   'Sendviči': [dish('Sendvič s puranom', 'jogurt, sadje'), dish('Sendvič s sirom in zelenjavo', 'jogurt, sadje', true), dish('Sendvič s tuno', 'jogurt, sadje'), dish('Topli toast s sirom', 'jogurt, sadje', true), dish('Tortilja z zelenjavo', 'jogurt, sadje', true)],
   'Burgerji': [dish('Klasični burger, krompirček', 'solata, sok'), dish('Burger s fižolovo polpeto', 'krompirček, solata', true), dish('Burger s sirom, krompirček', 'solata, sok'), dish('Piščančji burger, krompirček', 'solata, sok'), dish('Burger s halloumijem, krompirček', 'solata, sok', true)],
-  'Veganska': [dish('Buddha skleda s tofujem', 'juha, sadje', true), dish('Lečina enolončnica', 'kruh, solata', true), dish('Čičerikin curry, riž', 'solata, sadje', true), dish('Veganski burger, krompirček', 'solata, sok', true), dish('Polnjena paprika s kvinojo', 'solata, sadje', true)],
   'Kebab': [dish('Kebab krožnik, pomfri', 'solata, jogurt'), dish('Falafel v tortilji', 'solata, jogurt', true), dish('Kebab v lepinji', 'solata, jogurt'), dish('Piščančji kebab, riž', 'solata, jogurt'), dish('Falafel krožnik', 'solata, humus', true)],
   'Mehiška': [dish('Tacos s piščancem', 'nachos, salsa'), dish('Burrito s fižolom', 'solata, salsa', true), dish('Quesadilla s sirom', 'solata, salsa', true), dish('Chili con carne, riž', 'nachos, solata'), dish('Enchilade s piščancem', 'riž, salsa')],
   'Morska hrana': [dish('Sushi krožnik', 'miso juha, solata'), dish('Vegi maki', 'miso juha', true), dish('Maki z lososom', 'miso juha, solata'), dish('Pečen losos, riž', 'miso juha, solata'), dish('Maki s tuno', 'miso juha, solata')],
@@ -31,27 +30,24 @@ export const CUISINES = ['Kitajska', 'Pica', 'Burgerji', 'Tradicionalna', 'Kebab
 export const DIETS = ['Vegetarijansko', 'Vegansko', 'Brez glutena', 'Brez laktoze', 'Halal', 'Alergija na oreščke', 'Alergija na morsko hrano'];
 
 // The menu covers this week. Days are counted from today: 0 is today (Monday) and 6 is Sunday.
-export const FIRST_DAY = 0;
 export const LAST_DAY = 6;
 const WEEKDAYS = ['Pon', 'Tor', 'Sre', 'Čet', 'Pet', 'Sob', 'Ned'];
-const NEAR_DAYS = { 0: 'Danes', 1: 'Jutri' };
 
-export const dayName = day => NEAR_DAYS[day] ?? WEEKDAYS[day];
-export const dayLabel = day => `${NEAR_DAYS[day] ? NEAR_DAYS[day] + ' - ' : ''}${WEEKDAYS[day]} ${7 + day}. 12.`;
+export const dayName = day => ['Danes', 'Jutri'][day] ?? WEEKDAYS[day];
+export const dayLabel = day => `${day < 2 ? dayName(day) + ' - ' : ''}${WEEKDAYS[day]} ${7 + day}. 12.`;
 
 // A restaurant's menu for one day: three dishes that change every day. Places that publish a menu use their
 // own dishes, the others use sample dishes for their type.
-export function menuFor(place, day) {
-  const dishes = place.allDishes ?? DISHES[place.cuisine].filter(d => d.vegi || !place.vegiOnly);
-  const start = [...place.id].reduce((sum, char) => sum + char.charCodeAt(0), day);
+export function menuFor(restaurant, day) {
+  const dishes = restaurant.allDishes ?? DISHES[restaurant.cuisine].filter(d => d.vegi || !restaurant.vegiOnly);
+  const start = [...restaurant.id].reduce((sum, char) => sum + char.charCodeAt(0), day);
   return [0, 1, 3].map(i => dishes[(start + i) % dishes.length]);
 }
 
-// `dishes` is today's menu.
-export const restaurants = PLACES.map(({ dishes: allDishes, ...place }) => {
-  const restaurant = { ...place, allDishes };
-  return { ...restaurant, dishes: menuFor(restaurant, 0) };
-});
+// The places from places.js. `allDishes` is what a place published there, `dishes` is today's menu.
+export const restaurants = PLACES.map(({ dishes: allDishes, ...place }) => (
+  { ...place, allDishes, dishes: menuFor({ ...place, allDishes }, 0) }
+));
 
 // Made-up reviews for the prototype. The places are real, so none of them are negative.
 const REVIEW_POOL = [

@@ -3,8 +3,7 @@ import { useState } from 'react';
 import { useApp } from '../AppContext.js';
 import { restaurants } from '../data.js';
 import { classes, euro, matchesQuery, matchingDishes, meters, passesFilters, plural, street } from '../lib.js';
-import CuisineIcon from './CuisineIcon.jsx';
-import { DishName, FavButton, FavouritesTitle, Icon, MatchedDishes, NoResults, OpenStatus } from './ui.jsx';
+import { DishName, FavButton, FavouritesTitle, Icon, MatchedDishes, NoResults, TypeAndStatus } from './ui.jsx';
 
 export default function RestaurantList() {
   const { query, filters, saved, desktop, clearFilters } = useApp();
@@ -62,7 +61,7 @@ function Card({ restaurant: r }) {
             <span className="price">{euro(r.price)}</span>
           </div>
           <div className="card-sub">
-            <span className="meta"><CuisineIcon type={r.cuisine} />{r.cuisine} - <OpenStatus restaurant={r} /></span>
+            <span className="meta"><TypeAndStatus restaurant={r} /></span>
             <span className="dist">{meters(r.distance)}<Icon name="down" /></span>
           </div>
           {!expanded && <MatchedDishes restaurant={r} />}
@@ -72,7 +71,7 @@ function Card({ restaurant: r }) {
       {expanded && (
         <div className="home-menu">
           <div className="note">{street(r)}</div>
-                    {r.dishes.map(dish => <div key={dish.name}><DishName dish={dish} /></div>)}
+          {r.dishes.map(dish => <div key={dish.name}><DishName dish={dish} /></div>)}
           <button className="link open-detail" onClick={() => navigate('detail', r.id)}>
             Odpri lokal<Icon name="right" />
           </button>
@@ -82,7 +81,7 @@ function Card({ restaurant: r }) {
   );
 }
 
-// ---- Desktop: a table with up to three dishes per row ----
+// ---- Desktop: a table with today's three dishes in each row ----
 
 function TableTitle({ children, divided }) {
   return (
@@ -110,12 +109,12 @@ function TableRow({ restaurant: r }) {
       <FavButton restaurant={r} />
       <div>
         <button className="board-name" onClick={() => navigate('detail', r.id)}>{r.name}</button>
-        <div className="meta"><CuisineIcon type={r.cuisine} />{r.cuisine} - <OpenStatus restaurant={r} /></div>
+        <div className="meta"><TypeAndStatus restaurant={r} /></div>
       </div>
-      {[0, 1, 2].map(i => (
-        <div key={i} className={classes('dish-cell', matched.includes(dishes[i]) && 'matched')}
-          title={dishes[i] && `${dishes[i].name} (${dishes[i].sides})`}>
-          {dishes[i] && <DishName dish={dishes[i]} />}
+      {dishes.map(dish => (
+        <div key={dish.name} className={classes('dish-cell', matched.includes(dish) && 'matched')}
+          title={`${dish.name} (${dish.sides})`}>
+          <DishName dish={dish} />
         </div>
       ))}
       <div className="board-price">{euro(r.price)}</div>

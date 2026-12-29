@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AppContext, useApp } from './AppContext.js';
 import { restaurants } from './data.js';
-import { findRestaurants, toggleItem } from './lib.js';
+import { findRestaurants, NO_FILTERS, toggleItem } from './lib.js';
 import { useMediaQuery, useStoredState } from './hooks.js';
 import { SearchBox } from './components/ui.jsx';
 import Home from './components/Home.jsx';
@@ -31,7 +31,7 @@ export default function App() {
   const desktop = useMediaQuery('(min-width: 900px)');
   const [route, setRoute] = useState(routeFromUrl);
   const [query, setQuery] = useState('');
-  const [filters, setFilters] = useState(null); // null = no filters
+  const [filters, setFilters] = useState(NO_FILTERS);
   const [sort, setSort] = useState('');
   const [toast, setToast] = useState(null);
   const [saved, setSaved] = useStoredState('kam-saved', ['menza-bf']);
@@ -77,9 +77,7 @@ export default function App() {
     if (route.page === 'detail' || (route.page === 'filters' && route.from !== 'home')) navigate('explore');
   }
 
-  function toggleSaved({ id }) {
-    setSaved(toggleItem(saved, id));
-  }
+  const toggleSaved = id => setSaved(toggleItem(saved, id));
 
   function addReview(restaurantId, review) {
     setReviews({ ...reviews, [restaurantId]: [review, ...(reviews[restaurantId] ?? [])] });
@@ -95,13 +93,13 @@ export default function App() {
   }
 
   function clearFilters() {
-    setFilters(null);
+    setFilters(NO_FILTERS);
     showToast('Filtri so počiščeni.');
   }
 
   function resetSearch() {
     setQuery('');
-    setFilters(null);
+    setFilters(NO_FILTERS);
     setSort('');
   }
 
