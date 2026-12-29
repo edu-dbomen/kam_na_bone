@@ -1,14 +1,14 @@
 // The map screen: a map with a list of restaurants underneath (beside it on desktop).
 import { useRef, useState } from 'react';
 import { useApp } from '../AppContext.js';
-import { activeFilterCount, classes, euro, findRestaurants, meters, NO_FILTERS, plural, sortRestaurants } from '../lib.js';
+import { classes, euro, findRestaurants, meters, NO_FILTERS, plural, sortRestaurants } from '../lib.js';
 import RestaurantMap from './RestaurantMap.jsx';
 import { FavouritesTitle, FilterButton, Icon, MatchedDishes, NoResults, SearchBox, TypeAndStatus } from './ui.jsx';
 
 const DISTANCES = [100, 500, 1000, 2000, 5000];
 
 export default function Explore() {
-  const { desktop, navigate, query, filters, setFilters, clearFilters, sort, setSort, saved } = useApp();
+  const { desktop, navigate, query, filters, setFilters, sort, setSort, saved } = useApp();
   const [listExpanded, setListExpanded] = useState(false);
   const [hoveredId, setHoveredId] = useState(null); // card under the mouse; its pin is highlighted
 
@@ -45,10 +45,7 @@ export default function Explore() {
 
       <section className={classes('results-sheet', listExpanded && 'expanded')} aria-label="Seznam lokalov">
         <DragHandle expanded={listExpanded} onChange={setListExpanded} />
-        <div className="results-heading">
-          <h2>{plural(list.length, ['lokal', 'lokala', 'lokali', 'lokalov'])} blizu FRI</h2>
-          {activeFilterCount(filters) > 0 && <button className="link" onClick={clearFilters}>Počisti filtre</button>}
-        </div>
+        <h2>{plural(list.length, ['lokal', 'lokala', 'lokali', 'lokalov'])} blizu FRI</h2>
         <div className="scroll results-list">
           {list.length === 0 && <NoResults />}
           {favourites.length > 0 && <h3 className="home-section"><FavouritesTitle /></h3>}

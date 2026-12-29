@@ -45,15 +45,23 @@ export function SearchBox({ className }) {
   );
 }
 
+// Opens the filters. When some are on, it also gets an X that clears them all.
 export function FilterButton({ className }) {
-  const { filters, navigate } = useApp();
+  const { filters, clearFilters, navigate } = useApp();
   const count = activeFilterCount(filters);
   return (
-    <button className={classes(className, 'filter-btn', count > 0 && 'active')} onClick={() => navigate('filters')}>
-      <Icon name="filters" />
-      Filtri
-      {count > 0 && <span className="filter-badge"><span className="visually-hidden">, aktivnih: </span>{count}</span>}
-    </button>
+    <div className="filter-group">
+      <button className={classes(className, 'filter-btn', count > 0 && 'active')} onClick={() => navigate('filters')}>
+        <Icon name="filters" />
+        Filtri
+        {count > 0 && <span className="filter-badge"><span className="visually-hidden">, aktivnih: </span>{count}</span>}
+      </button>
+      {count > 0 && (
+        <button className={classes(className, 'clear-filters')} aria-label="Počisti filtre" title="Počisti filtre" onClick={clearFilters}>
+          <Icon name="close" />
+        </button>
+      )}
+    </div>
   );
 }
 

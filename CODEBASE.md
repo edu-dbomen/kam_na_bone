@@ -109,7 +109,7 @@ Search looks only at **today's** menu.
 
 Every change in `Filters.jsx` applies at once. The X and the "Prikaži" button both only close the screen.
 
-On the map screen, "Počisti filtre" above the list removes all filters at once (`clearFilters` in `App.jsx`). The search text stays.
+When filters are on, the X joined to the "Filtri" button removes them all at once (`FilterButton` in `ui.jsx`). The search text stays.
 
 On a phone, a fade with an arrow shows while there are more filters below. `Filters.jsx` watches an empty element after the last filter to know when you have reached the end.
 

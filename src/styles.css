@@ -40,6 +40,11 @@ h2 { font-size: 16px; font-weight: 600; }
 .filter-badge { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--blue); color: white; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
 .filter-btn.active { color: white; background: var(--blue); border-color: var(--blue); }
 .filter-btn.active .filter-badge { background: white; color: var(--blue); }
+/* With filters on, an X that clears them is joined to the button. The icon makes room for it. */
+.filter-group { display: flex; flex-shrink: 0; }
+.filter-group .filter-btn.active { border-right: 0; border-radius: 11px 0 0 11px; }
+.filter-group .filter-btn.active > .icon { display: none; }
+.filter-group .filter-btn + .clear-filters { width: 40px; min-height: 0; padding: 0; color: white; background: var(--blue); border-color: var(--blue); border-left-color: #ffffff66; border-radius: 0 11px 11px 0; }
 .hidden-favs { margin: 6px 2px 0; padding: 10px 12px; border: 1px dashed #bec5cb; border-radius: 12px; color: var(--muted); font-size: 13px; }
 .hidden-favs + .home-section { margin-top: 18px; }
 .hidden-favs .link { padding: 0; font-size: inherit; font-weight: 600; }
@@ -97,18 +102,18 @@ h2 { font-size: 16px; font-weight: 600; }
 .map-tool { height: 44px; border: 1px solid #b6c2bf; border-radius: 11px; background: #e5eddf; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 11px; }
 .map-tool.home { flex: none; width: 44px; padding: 0; }
 .map-tool.active { color: white; background: var(--blue); border-color: var(--blue); }
-.map-tool select { cursor: pointer; color: inherit; border: 0; outline: none; background: transparent; width: 100%; height: 100%; font-size: 14px; }
+.map-tool select { cursor: pointer; text-overflow: ellipsis; color: inherit; border: 0; outline: none; background: transparent; width: 100%; height: 100%; font-size: 14px; }
 .map-tool select option { color: var(--ink); background: white; }
 .map-tool.distance, .map-tool.sort { padding-inline: 8px; }
+.map-tool.distance { flex-shrink: 0; min-width: 80px; }
 .map-tool.sort { min-width: 0; }
+@media (max-width: 350px) { .map-tool.active .filter-badge { display: none; } }
 .locate { position: absolute; right: 16px; bottom: 23px; width: 44px; height: 44px; color: var(--blue); }
 .results-sheet { position: absolute; inset: 58.53% 0 0; border: 1px solid #d5dce1; border-radius: 23px 23px 0 0; background: #e8eef3f5; display: flex; flex-direction: column; z-index: 2; transition: top .2s ease; }
 .results-sheet.expanded { top: 124px; }
 .drag-handle { display: block; height: 19px; width: 100%; flex: 0 0 19px; touch-action: none; cursor: grab; padding: 6px 0; }
 .drag-handle::after, .sheet-handle::after { content: ''; display: block; width: 68px; height: 7px; border-radius: 5px; margin: auto; background: #d7dce0; }
-.results-heading { display: flex; justify-content: space-between; align-items: center; padding: 4px 15px 10px; }
-/* The negative margin gives a large area to tap without making the heading taller. */
-.results-heading .link { padding: 12px; margin: -12px; font-weight: 600; white-space: nowrap; }
+.results-sheet > h2 { padding: 4px 15px 10px; }
 .results-list { padding: 0 15px 6px; }
 .result-card { width: 100%; display: flex; justify-content: space-between; align-items: center; text-align: left; gap: 8px; background: white; border-radius: calc(15 * var(--d)); border: 1px solid #e4e6e8; padding: calc(10 * var(--d)) calc(16 * var(--d)); margin-bottom: calc(8 * var(--d)); min-height: calc(66 * var(--d)); }
 .result-card h3 { font-size: 14px; font-weight: 600; }
@@ -308,8 +313,7 @@ textarea.field { display: block; resize: none; height: 112px; padding-bottom: 29
   .map-tool select { font-size: calc(16 * var(--d)); }
   .results-sheet, .results-sheet.expanded { inset: calc(80 * var(--d)) auto 0 0; width: var(--sidebar); background: var(--bg); border: 0; border-radius: 0; transition: none; }
   .results-sheet .drag-handle { display: none; }
-  .results-heading { padding: 0 calc(24 * var(--d)) calc(16 * var(--d)); }
-  .results-heading h2 { font-size: calc(17 * var(--d)); }
+  .results-sheet > h2 { font-size: calc(17 * var(--d)); padding: 0 calc(24 * var(--d)) calc(16 * var(--d)); }
   .results-list { padding: 0 calc(24 * var(--d)) calc(24 * var(--d)); }
   .result-card h3 { font-size: calc(16 * var(--d)); }
   .result-card .meta, .result-card .right { font-size: calc(14 * var(--d)); }
