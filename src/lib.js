@@ -18,7 +18,7 @@ export function plural(n, [one, two, few, many]) {
   return `${n} ${word}`;
 }
 
-export const homeHeading = query => (query.trim() ? 'Rezultati iskanja' : 'Danes - pon 7. 12.');
+export const homeHeading = query => (query.trim() ? 'Rezultati iskanja' : 'Danes - Pon 7. 12.');
 
 // ---- Searching and filtering ----
 

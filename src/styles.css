@@ -162,8 +162,10 @@ input[type="range"]::-moz-range-thumb { box-sizing: border-box; width: var(--thu
 .detail-actions .btn.save { gap: 5px; }
 .detail-actions .btn.save[aria-pressed="true"] { font-weight: 600; }
 .panel { margin: 14px 16px 0; background: white; border: 1px solid #e0e2e4; border-radius: 16px; padding: 11px 16px 14px; }
-.day-nav { display: flex; align-items: center; justify-content: space-between; margin: 0 -7px 5px; }
-.day-nav .link { font-size: 13px; padding: 4px 7px; display: flex; align-items: center; gap: 3px; }
+/* Equal side columns keep the date in the middle while the day names change. */
+.day-nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin: 0 -7px 5px; }
+.day-nav .link { justify-self: start; min-height: 36px; font-size: 13px; padding: 4px 7px; display: flex; align-items: center; gap: 3px; }
+.day-nav .link:last-child { justify-self: end; }
 .day-nav .icon { width: 14px; height: 14px; }
 .day-label { font-size: 10px; font-weight: 650; text-transform: uppercase; color: #111; }
 .dish { margin-top: 10px; font-size: 14px; }

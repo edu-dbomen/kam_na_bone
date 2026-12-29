@@ -91,17 +91,42 @@ export const restaurants = [
   },
 ];
 
+// More sample dishes for each type of restaurant, used to fill the menus of the other days.
+const MORE_DISHES = {
+  'Domača': [dish('Dunajski zrezek, pražen krompir', 'juha, solata'), dish('Pečenica, kislo zelje', 'kruh, solata'), dish('Jota', 'kruh, sadje', true), dish('Ocvrt sir, tatarska omaka', 'krompir, solata', true), dish('Njoki s smetanovo omako', 'juha, solata', true)],
+  'Kitajska': [dish('Hrustljava raca, riž', 'juha, solata'), dish('Govedina s čebulo, riž', 'juha, solata'), dish('Ocvrti rezanci z zelenjavo', 'juha, solata', true), dish('Sladko-kisli piščanec, riž', 'juha, solata'), dish('Pomladni zavitki', 'juha, sadje', true)],
+  'Orientalska': [dish('Falafel v piti', 'solata, sadje', true), dish('Humus s čičeriko', 'pita, solata', true), dish('Tabule', 'pita, sadje', true), dish('Pečen jajčevec s tahinijem', 'riž, solata', true)],
+  'Solate': [dish('Grška solata', 'kruh, sadje', true), dish('Solata s čičeriko in avokadom', 'kruh, sadje', true), dish('Solata s tofujem', 'zelenjavna juha', true), dish('Zelenjavni zavitek', 'solata, sadje', true)],
+  'Pica': [dish('Pica margerita', 'solata', true), dish('Pica s šunko in gobami', 'solata'), dish('Pica s tuno', 'solata'), dish('Pica štirje siri', 'solata', true), dish('Lazanja', 'solata')],
+  'Sendviči': [dish('Sendvič s šunko in sirom', 'jogurt, sadje'), dish('Sendvič s tuno', 'jogurt, sadje'), dish('Topli toast s sirom', 'jogurt, sadje', true), dish('Tortilja z zelenjavo', 'jogurt, sadje', true)],
+  'Burgerji': [dish('Burger s sirom, krompirček', 'solata, sok'), dish('Piščančji burger, krompirček', 'solata, sok'), dish('Dvojni burger, krompirček', 'solata, sok'), dish('Burger s halloumijem, krompirček', 'solata, sok', true)],
+  'Veganska': [dish('Čičerikin curry, riž', 'solata, sadje', true), dish('Bučna juha s semeni', 'kruh, sadje', true), dish('Veganska lazanja', 'solata, sadje', true), dish('Polnjena paprika s kvinojo', 'solata, sadje', true)],
+  'Kebab': [dish('Kebab v lepinji', 'solata, jogurt'), dish('Kebab v tortilji', 'solata, jogurt'), dish('Piščančji kebab, riž', 'solata, jogurt'), dish('Falafel krožnik', 'solata, humus', true)],
+  'Mehiška': [dish('Quesadilla s sirom', 'solata, salsa', true), dish('Chili con carne, riž', 'nachos, solata'), dish('Burrito z govedino', 'solata, salsa'), dish('Enchilade s piščancem', 'riž, salsa'), dish('Fajitas z zelenjavo', 'tortilja, guacamole', true)],
+  'Morska hrana': [dish('Maki z lososom', 'miso juha, solata'), dish('Maki s tuno', 'miso juha, solata'), dish('Pečen losos, riž', 'miso juha, solata'), dish('Ocvrti lignji, krompir', 'solata')],
+  'Indijska': [dish('Piščanec tikka masala, riž', 'juha, solata'), dish('Dal z rižem', 'nan, solata', true), dish('Palak paneer', 'riž, solata', true), dish('Zelenjavni biryani', 'raita, solata', true), dish('Samosa', 'čatni, solata', true)],
+};
+
 // Vegan is a diet (see DIETS), not a type of food, so it is not listed here.
 export const CUISINES = ['Kitajska', 'Pica', 'Burgerji', 'Tradicionalna', 'Kebab', 'Mehiška', 'Domača', 'Sendviči', 'Indijska', 'Morska hrana', 'Zajtrk', 'Hitra hrana', 'Orientalska'];
 
 export const DIETS = ['Vegetarijansko', 'Vegansko', 'Brez glutena', 'Brez laktoze', 'Halal', 'Alergija na oreščke', 'Alergija na morsko hrano'];
 
-// The restaurant page can show yesterday's (-1), today's (0) and tomorrow's (1) menu.
-export const DAYS = {
-  '-1': { label: 'Včeraj - ned 6. 12.', dishes: [dish('Pečena puranja prsa, riž', 'juha, solata, sadje'), dish('Zelenjavna lazanja', 'juha, solata, jogurt', true), dish('Enolončnica s krompirjem', 'kruh, jabolko')] },
-  0: { label: 'Danes - pon 7. 12.' },
-  1: { label: 'Jutri - tor 8. 12.', dishes: [dish('Dunajski zrezek, krompir', 'juha, solata, sadje'), dish('Testenine z gobami', 'juha, solata, jogurt', true), dish('Pečena riba, blitva', 'juha, solata, jabolko')] },
-};
+// The menu covers this week. Days are counted from today: 0 is today (Monday) and 6 is Sunday.
+export const FIRST_DAY = 0;
+export const LAST_DAY = 6;
+const WEEKDAYS = ['Pon', 'Tor', 'Sre', 'Čet', 'Pet', 'Sob', 'Ned'];
+const NEAR_DAYS = { 0: 'Danes', 1: 'Jutri' };
+
+export const dayName = day => NEAR_DAYS[day] ?? WEEKDAYS[day];
+export const dayLabel = day => `${NEAR_DAYS[day] ? NEAR_DAYS[day] + ' - ' : ''}${WEEKDAYS[day]} ${7 + day}. 12.`;
+
+// A restaurant's menu for one day. Days other than today get a different mix of three sample dishes.
+export function menuFor(restaurant, day) {
+  if (day === 0) return restaurant.dishes;
+  const pool = [...restaurant.dishes, ...MORE_DISHES[restaurant.cuisine]];
+  return [0, 1, 3].map(i => pool[(day + i) % pool.length]);
+}
 
 const REVIEW_POOL = [
   [5, 'Dobra hrana in prijazna postrežba.'], [4, 'Dobra izbira za kosilo med predavanji.'], [5, 'Porcije so velike, za bone res odlično razmerje.'],

@@ -1,7 +1,7 @@
 // One restaurant: map, info, the day's menu and reviews.
 import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../AppContext.js';
-import { DAYS, restaurants, sampleReviews } from '../data.js';
+import { dayLabel, dayName, FIRST_DAY, LAST_DAY, menuFor, restaurants, sampleReviews } from '../data.js';
 import { euro, meters, plural, street } from '../lib.js';
 import CuisineIcon from './CuisineIcon.jsx';
 import RestaurantMap from './RestaurantMap.jsx';
@@ -95,21 +95,21 @@ export default function Detail({ id }) {
   );
 }
 
+// The menu of one day. The arrows go through the days, from FIRST_DAY to LAST_DAY.
 function DayMenu({ restaurant }) {
-  const [day, setDay] = useState(0); // -1 yesterday, 0 today, 1 tomorrow
-  const dishes = day === 0 ? restaurant.dishes : DAYS[day].dishes;
+  const [day, setDay] = useState(0); // 0 = today
   return (
     <>
       <div className="day-nav">
-        <button className="link" disabled={day === -1} onClick={() => setDay(day - 1)}>
-          <Icon name="left" />{day === 1 ? 'Danes' : 'Včeraj'}
+        <button className="link" aria-label="Prejšnji dan" disabled={day === FIRST_DAY} onClick={() => setDay(day - 1)}>
+          <Icon name="left" />{day > FIRST_DAY && dayName(day - 1)}
         </button>
-        <span className="day-label">{DAYS[day].label}</span>
-        <button className="link" disabled={day === 1} onClick={() => setDay(day + 1)}>
-          {day === -1 ? 'Danes' : 'Jutri'}<Icon name="right" />
+        <span className="day-label" role="status">{dayLabel(day)}</span>
+        <button className="link" aria-label="Naslednji dan" disabled={day === LAST_DAY} onClick={() => setDay(day + 1)}>
+          {day < LAST_DAY && dayName(day + 1)}<Icon name="right" />
         </button>
       </div>
-      {dishes.map(dish => (
+      {menuFor(restaurant, day).map(dish => (
         <div key={dish.name} className="dish"><DishName dish={dish} /><small>{dish.sides}</small></div>
       ))}
     </>
