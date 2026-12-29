@@ -1,6 +1,6 @@
 // The filters screen. Changes are kept in a draft and applied with the button at the bottom.
 // On desktop, when opened from the list, it is a sidebar next to the list and applies every change at once.
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useApp } from '../AppContext.js';
 import { CUISINES, DIETS } from '../data.js';
 import {
@@ -17,6 +17,12 @@ function distanceFromSlider(p) {
   return Math.round(m / 50) * 50;
 }
 
+const DISTANCE_STOPS = [100, 500, 1000, 5000].map(m => ({ at: sliderFromDistance(m), label: meters(m) }));
+const PRICE_STOPS = [
+  { at: 0, label: 'brez' }, { at: 1, label: '1 €' }, { at: 2, label: '2 €' }, { at: 3, label: '3 €' },
+  { at: MAX_PRICE, label: euro(MAX_PRICE) },
+];
+
 const priceText = p => (p >= MAX_PRICE ? 'brez omejitve' : p <= 0 ? 'brez doplačila' : 'do ' + euro(p));
 
 export default function Filters() {
@@ -32,6 +38,13 @@ export default function Filters() {
     else setDraft(next);
   }
 
+  function changeDistance(position, usingKeys) {
+    let distance = distanceFromSlider(position);
+    // One arrow key press can be less than the 50 m rounding; then move a whole 50 m.
+    if (usingKeys && distance === f.distance) distance += 50 * Math.sign(position - sliderFromDistance(distance));
+    change({ distance });
+  }
+
   const close = () => navigate(route.from);
 
   function apply() {
@@ -40,7 +53,6 @@ export default function Filters() {
   }
 
   const results = findRestaurants(query, f);
-  const sliderPosition = sliderFromDistance(f.distance);
 
   return (
     <section className="screen" aria-label="Filtri">
@@ -68,12 +80,8 @@ export default function Filters() {
             <h2><label htmlFor="distance">Razdalja</label></h2>
             <output htmlFor="distance">do {meters(f.distance)}</output>
           </div>
-          <div className="range-wrap">
-            <input type="range" id="distance" min="0" max="100" step="1"
-              value={sliderPosition} style={{ '--fill': `${sliderPosition}%` }} aria-valuetext={meters(f.distance)}
-              onChange={e => change({ distance: distanceFromSlider(Number(e.target.value)) })} />
-          </div>
-          <div className="distance-labels"><span>100 m</span><span>500 m</span><span>1 km</span><span>5 km</span></div>
+          <RangeSlider id="distance" max={100} step={1} stops={DISTANCE_STOPS}
+            value={sliderFromDistance(f.distance)} text={meters(f.distance)} onChange={changeDistance} />
         </section>
 
         <section className="filter-section price-section">
@@ -81,12 +89,8 @@ export default function Filters() {
             <h2><label htmlFor="price">Največje doplačilo</label></h2>
             <output htmlFor="price">{priceText(f.price)}</output>
           </div>
-          <div className="range-wrap">
-            <input type="range" id="price" min="0" max={MAX_PRICE} step="0.01"
-              value={f.price} style={{ '--fill': `${f.price / MAX_PRICE * 100}%` }} aria-valuetext={priceText(f.price)}
-              onChange={e => change({ price: Number(e.target.value) })} />
-          </div>
-          <div className="range-labels"><span>brez</span><span>1 €</span><span>2 €</span><span>3 €</span><span>3,81 €</span></div>
+          <RangeSlider id="price" max={MAX_PRICE} step={0.01} stops={PRICE_STOPS}
+            value={f.price} text={priceText(f.price)} onChange={price => change({ price })} />
         </section>
 
         <section className="filter-section rating-section">
@@ -145,5 +149,29 @@ export default function Filters() {
         </div>
       )}
     </section>
+  );
+}
+
+const SNAP = 0.03; // how close to a label the dot snaps to it, as a share of the slider's length
+
+// A slider from 0 to `max` with labels under it. Each label is centred under the dot's position for that value.
+function RangeSlider({ id, max, step, stops, value, text, onChange }) {
+  const usingKeys = useRef(false); // arrow keys don't snap, or they could never leave a label
+
+  function input(e) {
+    const position = Number(e.target.value);
+    const stop = !usingKeys.current && stops.find(s => Math.abs(s.at - position) <= SNAP * max);
+    onChange(stop ? stop.at : position, usingKeys.current);
+  }
+
+  return (
+    <div className="range-wrap">
+      <input type="range" id={id} min="0" max={max} step={step} value={value} aria-valuetext={text}
+        style={{ '--at': value / max }} onChange={input}
+        onKeyDown={() => { usingKeys.current = true; }} onPointerDown={() => { usingKeys.current = false; }} />
+      <div className="range-labels" aria-hidden="true">
+        {stops.map(s => <span key={s.label} style={{ '--at': s.at / max }}>{s.label}</span>)}
+      </div>
+    </div>
   );
 }
