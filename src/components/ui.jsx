@@ -92,10 +92,10 @@ export function FavouritesTitle() {
   return <span className="fav-title"><Icon name="star" />Priljubljeni</span>;
 }
 
-export function OpenStatus({ restaurant }) {
-  return restaurant.open
-    ? <span className="open">{restaurant.closes ? `odprto do ${restaurant.closes}` : 'odprto 24 ur'}</span>
-    : `zaprto, odpre ${restaurant.opens}`;
+// Kept short so it fits on a card. `opens` is e.g. "danes ob 13:00" or "jutri ob 10:00".
+export function OpenStatus({ restaurant: { open, closes, opens } }) {
+  if (open) return <span className="open">{closes ? `odprto do ${closes}` : 'odprto 24 ur'}</span>;
+  return opens.startsWith('danes ob ') ? opens.replace('danes ob', 'zaprto do') : `odpre ${opens}`;
 }
 
 export function DishName({ dish }) {
