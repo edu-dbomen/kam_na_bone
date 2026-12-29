@@ -22,7 +22,8 @@ export const homeHeading = query => (query.trim() ? 'Rezultati iskanja' : 'Danes
 
 // ---- Searching and filtering ----
 
-const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+// Without accents and capitals, and with "pizza" and "pica" as the same word.
+const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replaceAll('pizz', 'pic');
 
 // Long words lose their last two letters, so "piščanec" also finds "piščančji" and "s piščancem".
 const queryWords = query => normalize(query).split(/[\s,]+/).filter(Boolean)
@@ -79,7 +80,7 @@ export function sortRestaurants(list, sort, saved) {
   const compare = {
     price: (a, b) => a.price - b.price,
     distance: (a, b) => a.distance - b.distance,
-    rating: (a, b) => b.rating - a.rating,
+    rating: (a, b) => b.rating - a.rating || a.distance - b.distance,
     '': (a, b) => saved.includes(b.id) - saved.includes(a.id) || a.distance - b.distance,
   }[sort];
   return [...list].sort(compare);

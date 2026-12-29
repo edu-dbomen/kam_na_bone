@@ -72,8 +72,7 @@ function Card({ restaurant: r }) {
       {expanded && (
         <div className="home-menu">
           <div className="note">{street(r)}</div>
-          {!r.open && <div className="note">Jutrišnji meni</div>}
-          {r.dishes.map(dish => <div key={dish.name}><DishName dish={dish} /></div>)}
+                    {r.dishes.map(dish => <div key={dish.name}><DishName dish={dish} /></div>)}
           <button className="link open-detail" onClick={() => navigate('detail', r.id)}>
             Odpri lokal<Icon name="right" />
           </button>

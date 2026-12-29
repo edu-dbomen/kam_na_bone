@@ -94,8 +94,8 @@ export function FavouritesTitle() {
 
 export function OpenStatus({ restaurant }) {
   return restaurant.open
-    ? <span className="open">odprto do {restaurant.closes}</span>
-    : 'zaprto, odpre jutri ob 10:00';
+    ? <span className="open">{restaurant.closes ? `odprto do ${restaurant.closes}` : 'odprto 24 ur'}</span>
+    : `zaprto, odpre ${restaurant.opens}`;
 }
 
 export function DishName({ dish }) {
@@ -109,7 +109,6 @@ export function MatchedDishes({ restaurant }) {
   if (dishes.length === 0) return null;
   return (
     <div className="matched-dishes">
-      {!restaurant.open && 'Jutri: '}
       {dishes.slice(0, 2).map(d => d.name).join(' · ')}
       {dishes.length > 2 && ` +${dishes.length - 2}`}
     </div>

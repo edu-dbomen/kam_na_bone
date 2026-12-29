@@ -4,6 +4,9 @@ export const PATHS = {
   'Domača': 'M4 10h16M5 10v7a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-7M2 13h3m14 0h3M7 10a5 4 0 0 1 10 0M12 4v2', // pot
   'Tradicionalna': 'M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2.5 1.5-3.5 5-3.5 9H17', // fork and knife
   'Kitajska': 'M3 11h18a9 9 0 0 1-6 8.5V21H9v-1.5A9 9 0 0 1 3 11zM10 11l6-9m-2 9 7-7', // bowl with chopsticks
+  'Balkanska': 'M3 9h18a9 8 0 0 1-18 0zM8 16l-3 6m11-6 3 6M8 6V3m4 3V3m4 3V3', // grill
+  'Italijanska': 'M9 2v5a3 3 0 0 0 6 0V2M12 2v9M12 19v3M5 13c3-3 11-3 14 0M4 16c4 3 12 3 16 0M7 19c3 1.5 7 1.5 10 0', // pasta on a fork
+  'Azijska': 'M5 9h14l-2 12H7zM5 9l3-4h8l3 4M14 5l4-4M11 5l3-4M9 14c1.5-2 4.5 2 6 0', // noodle box
   'Orientalska': 'M3 12h18a9 9 0 0 1-18 0zM8 8c-1.5-1.5 1.5-2.5 0-5m4 5c-1.5-1.5 1.5-2.5 0-5m4 5c-1.5-1.5 1.5-2.5 0-5', // steaming bowl
   'Pica': 'M3 7c5.5-4 12.5-4 18 0l-9 15zM5 10.3c4.5-2.8 9.5-2.8 14 0M10.5 13.5h.01M13.5 16h.01', // slice
   'Burgerji': 'M4 10a8 6 0 0 1 16 0zM3 13.5h18M4 17h16v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z', // burger

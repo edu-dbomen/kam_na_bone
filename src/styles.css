@@ -78,6 +78,8 @@ h2 { font-size: 16px; font-weight: 600; }
 .home-footer .btn { box-shadow: 0 2px 3px #0001; }
 .icon-btn { width: 40px; height: 40px; border: 1px solid #bac3cb; border-radius: 12px; background: #e7f1fa; display: grid; place-items: center; box-shadow: 0 1px 2px #0002; flex-shrink: 0; }
 .icon-btn .icon { width: 22px; height: 22px; }
+.opening { display: inline-block; }
+.opening::first-letter { text-transform: uppercase; }
 .empty { text-align: center; padding: 38px 12px; color: var(--muted); }
 .empty h2 { color: var(--ink); margin-bottom: 8px; }
 .empty .btn { margin-top: 18px; }
@@ -216,6 +218,7 @@ textarea.field { display: block; resize: none; height: 112px; padding-bottom: 29
 .restaurant-marker svg { display: block; width: 32px; height: 47px; filter: drop-shadow(0 2px 2px #0004); }
 .leaflet-tooltip.restaurant-label { padding: 3px 6px; border-radius: 2px; color: #25292b; font-size: 12px; box-shadow: 0 1px 3px #0003; }
 .leaflet-tooltip.restaurant-label::before { display: none; }
+.leaflet-tooltip.restaurant-label.is-crowded:not(.is-highlighted, .is-selected) { visibility: hidden; }
 .restaurant-marker svg { transition: transform .15s; transform-origin: bottom center; }
 .restaurant-marker.is-highlighted svg { transform: scale(1.1); }
 .restaurant-marker.is-highlighted path:first-child { fill: var(--blue); }

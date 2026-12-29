@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AppContext, useApp } from './AppContext.js';
 import { restaurants } from './data.js';
-import { findRestaurants } from './lib.js';
+import { findRestaurants, toggleItem } from './lib.js';
 import { useMediaQuery, useStoredState } from './hooks.js';
 import { SearchBox } from './components/ui.jsx';
 import Home from './components/Home.jsx';
@@ -16,7 +16,8 @@ const lastPage = () => (localStorage.getItem(LAST_PAGE_KEY) === 'home' ? 'home' 
 // A route is { page, id, from }: page is home, explore, filters or detail;
 // id is the restaurant on the detail page; from is the page that "back" returns to.
 function routeFromUrl() {
-  if (history.state) return history.state;
+  const saved = history.state;
+  if (saved && (!saved.id || restaurants.some(r => r.id === saved.id))) return saved;
   const [page, id] = location.hash.slice(1).split('/');
   if (page === 'restaurant' && restaurants.some(r => r.id === id)) return { page: 'detail', id, from: lastPage() };
   if (page === 'home' || page === 'explore') return { page };
@@ -33,7 +34,7 @@ export default function App() {
   const [filters, setFilters] = useState(null); // null = no filters
   const [sort, setSort] = useState('');
   const [toast, setToast] = useState(null);
-  const [saved, setSaved] = useStoredState('kam-saved', ['menza']);
+  const [saved, setSaved] = useStoredState('kam-saved', ['menza-bf']);
   const [reviews, setReviews] = useStoredState('kam-reviews', {}); // { restaurantId: [review, ...] }
 
   // Browser back/forward buttons.
@@ -76,10 +77,8 @@ export default function App() {
     if (route.page === 'detail' || (route.page === 'filters' && route.from !== 'home')) navigate('explore');
   }
 
-  function toggleSaved(restaurant) {
-    const isSaved = saved.includes(restaurant.id);
-    setSaved(isSaved ? saved.filter(id => id !== restaurant.id) : [...saved, restaurant.id]);
-    showToast(isSaved ? `${restaurant.name} je odstranjen iz priljubljenih.` : `${restaurant.name} je med priljubljenimi.`);
+  function toggleSaved({ id }) {
+    setSaved(toggleItem(saved, id));
   }
 
   function addReview(restaurantId, review) {

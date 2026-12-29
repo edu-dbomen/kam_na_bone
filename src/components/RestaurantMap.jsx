@@ -51,6 +51,31 @@ function pinIcon(restaurant, selected, saved) {
   });
 }
 
+// Hides name labels that would cover a pin or another label. Earlier markers in the list win.
+// Positions are calculated from the coordinates, so this also works while Leaflet animates.
+function hideCrowdedLabels(leaflet, markers) {
+  const boxes = markers.map(marker => {
+    const { x, y } = leaflet.latLngToLayerPoint(marker.getLatLng());
+    const label = marker.getTooltip()?.getElement();
+    return { x, y, label, pin: { left: x - 16, right: x + 16, top: y - 47, bottom: y } };
+  });
+  const overlap = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+  const shown = [];
+  for (const box of boxes) {
+    if (!box.label) continue;
+    const left = box.x + 17;
+    const middle = box.y - 31;
+    const area = {
+      left, right: left + box.label.offsetWidth,
+      top: middle - box.label.offsetHeight / 2, bottom: middle + box.label.offsetHeight / 2,
+    };
+    const crowded = shown.some(other => overlap(area, other))
+      || boxes.some(other => other !== box && overlap(area, other.pin));
+    box.label.classList.toggle('is-crowded', crowded);
+    if (!crowded) shown.push(area);
+  }
+}
+
 export default function RestaurantMap({ restaurants, selectedId, highlightedId, onDeselect, onLocate }) {
   const { saved, navigate, showToast } = useApp();
   const box = useRef(null);
@@ -76,9 +101,13 @@ export default function RestaurantMap({ restaurants, selectedId, highlightedId, 
     const click = () => handlers.current.onDeselect?.();
     map.leaflet.on('click', click);
 
+    const zoomed = () => hideCrowdedLabels(map.leaflet, Object.values(markers.current));
+    map.leaflet.on('zoomend', zoomed);
+
     return () => {
       resize.disconnect();
       map.leaflet.off('click', click);
+      map.leaflet.off('zoomend', zoomed);
       if (element.contains(map.element)) map.element.remove();
     };
   }, []);
@@ -116,6 +145,7 @@ export default function RestaurantMap({ restaurants, selectedId, highlightedId, 
     L.circleMarker(FRI, { radius: 5, color: 'white', weight: 3, fillColor: '#394343', fillOpacity: 1 })
       .bindTooltip('FRI', { permanent: true, direction: 'right', className: 'restaurant-label fri-label' })
       .addTo(map.pins);
+    hideCrowdedLabels(map.leaflet, Object.values(markers.current));
   }, [pinsKey]);
 
   // Highlight a pin by adding a CSS class, without redrawing the pins.
@@ -123,6 +153,7 @@ export default function RestaurantMap({ restaurants, selectedId, highlightedId, 
     for (const [id, marker] of Object.entries(markers.current)) {
       const on = id === highlightedId;
       marker.getElement()?.classList.toggle('is-highlighted', on);
+      marker.getTooltip()?.getElement()?.classList.toggle('is-highlighted', on);
       marker.setZIndexOffset(on ? 1000 : 0);
     }
   }, [highlightedId, pinsKey]);

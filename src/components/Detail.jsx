@@ -6,7 +6,7 @@ import { euro, meters, plural, street } from '../lib.js';
 import CuisineIcon from './CuisineIcon.jsx';
 import RestaurantMap from './RestaurantMap.jsx';
 import ReviewDialog from './ReviewDialog.jsx';
-import { DishName, Icon } from './ui.jsx';
+import { DishName, Icon, OpenStatus } from './ui.jsx';
 
 const REVIEWS_PER_PAGE = 4;
 
@@ -54,11 +54,11 @@ export default function Detail({ id }) {
           <h1>{r.name}</h1>
           <p className="meta">
             <CuisineIcon type={r.cuisine} />{r.cuisine}{r.cuisine === 'Domača' && ' hrana'}
-            {' - '}{r.rating.toFixed(1).replace('.', ',')} ★ ({r.reviewCount + myReviews.length})
+            {' - '}{r.rating ? `${r.rating} ★` : 'še ni ocen'}
           </p>
           <p className="meta">{street(r)} - {meters(r.distance)}</p>
           <p className="status">
-            {r.open ? <span className="open">Odprto do {r.closes}</span> : 'Zaprto, odpre jutri ob 10:00'}
+            <span className="opening"><OpenStatus restaurant={r} /></span>
             {' - '}doplačilo {euro(r.price)}
           </p>
           <div className="detail-actions">
