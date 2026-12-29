@@ -3,7 +3,11 @@ import { useState } from 'react';
 import { useApp } from '../AppContext.js';
 import { activeFilterCount, classes, matchingDishes } from '../lib.js';
 
+// The star that marks favourites. The map pins use this path too.
+export const STAR = 'M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3-5.6-3.1-5.6 3.1 1.2-6.3L3 9.6l6.3-.8z';
+
 const ICONS = {
+  star: <path d={STAR} />,
   search: <><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" /></>,
   close: <path d="m6 6 12 12M18 6 6 18" />,
   back: <path d="m14 5-7 7 7 7" />,
@@ -79,9 +83,13 @@ export function FavButton({ restaurant }) {
   return (
     <button className="fav" aria-pressed={isSaved} onClick={() => toggleSaved(restaurant)}
       aria-label={`${isSaved ? 'Odstrani iz priljubljenih' : 'Dodaj med priljubljene'}: ${restaurant.name}`}>
-      {isSaved ? '★' : '☆'}
+      <Icon name="star" />
     </button>
   );
+}
+
+export function FavouritesTitle() {
+  return <span className="fav-title"><Icon name="star" />Priljubljeni</span>;
 }
 
 export function OpenStatus({ restaurant }) {

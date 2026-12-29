@@ -4,7 +4,7 @@ import { useApp } from '../AppContext.js';
 import { classes, euro, findRestaurants, meters, NO_FILTERS, nullIfEmpty, plural, sortRestaurants } from '../lib.js';
 import CuisineIcon from './CuisineIcon.jsx';
 import RestaurantMap from './RestaurantMap.jsx';
-import { FilterButton, Icon, MatchedDishes, NoResults, OpenStatus, SearchBox } from './ui.jsx';
+import { FavouritesTitle, FilterButton, Icon, MatchedDishes, NoResults, OpenStatus, SearchBox } from './ui.jsx';
 
 const DISTANCES = [100, 500, 1000, 2000, 5000];
 
@@ -14,6 +14,8 @@ export default function Explore() {
   const [hoveredId, setHoveredId] = useState(null); // card under the mouse; its pin is highlighted
 
   const list = sortRestaurants(findRestaurants(query, filters), sort, saved);
+  const favourites = list.filter(r => saved.includes(r.id));
+  const others = list.filter(r => !saved.includes(r.id));
   const distance = filters?.distance ?? NO_FILTERS.distance;
 
   function changeDistance(value) {
@@ -51,7 +53,10 @@ export default function Explore() {
         <h2>{plural(list.length, ['lokal', 'lokala', 'lokali', 'lokalov'])} blizu FRI</h2>
         <div className="scroll results-list">
           {list.length === 0 && <NoResults />}
-          {list.map(r => <ResultCard key={r.id} restaurant={r} onHover={setHoveredId} />)}
+          {favourites.length > 0 && <h3 className="home-section"><FavouritesTitle /></h3>}
+          {favourites.map(r => <ResultCard key={r.id} restaurant={r} onHover={setHoveredId} />)}
+          {favourites.length > 0 && others.length > 0 && <h3 className="home-section divided">Ostali lokali</h3>}
+          {others.map(r => <ResultCard key={r.id} restaurant={r} onHover={setHoveredId} />)}
         </div>
       </section>
     </section>
@@ -86,12 +91,12 @@ function DragHandle({ expanded, onChange }) {
 }
 
 function ResultCard({ restaurant: r, onHover }) {
-  const { navigate, saved } = useApp();
+  const { navigate } = useApp();
   return (
     <button className="result-card" onClick={() => navigate('detail', r.id)}
       onMouseEnter={() => onHover(r.id)} onMouseLeave={() => onHover(null)}>
       <div>
-        <h3>{saved.includes(r.id) && <span className="saved-star">★ </span>}{r.name}</h3>
+        <h3>{r.name}</h3>
         <div className="meta"><CuisineIcon type={r.cuisine} />{r.cuisine} - <OpenStatus restaurant={r} /></div>
         <MatchedDishes restaurant={r} />
       </div>

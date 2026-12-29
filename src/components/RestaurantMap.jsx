@@ -7,7 +7,7 @@ import L from 'leaflet';
 import { useApp } from '../AppContext.js';
 import { FRI } from '../data.js';
 import { PATHS } from './CuisineIcon.jsx';
-import { Icon } from './ui.jsx';
+import { STAR, Icon } from './ui.jsx';
 
 const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const CLOSE_ZOOM = 15; // a selected restaurant is shown at least this close (the map starts at 16)
@@ -33,12 +33,12 @@ function createLeaflet(map, center, zoom) {
   map.pins = L.layerGroup().addTo(map.leaflet);
 }
 
-// The pin shows the type of food. Favourites also get a small star in the corner.
+// The pin shows the type of food. Favourites also get a star in the corner.
 function pinIcon(restaurant, selected, saved) {
   const color = selected ? '#c72c47' : '#1f7fb0';
   const star = saved
-    ? `<circle cx="23" cy="4" r="6" fill="white" stroke="${color}" stroke-width="1.2"/>
-       <path fill="${color}" transform="translate(23 4.2) scale(.72) translate(-13 -11.8)" d="M13 5.6l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6z"/>`
+    ? `<circle cx="22.5" cy="4.5" r="7" fill="white" stroke="#0b3578" stroke-width="1.2"/>
+       <path fill="#0b3578" transform="translate(16.5 -1.5) scale(.5)" d="${STAR}"/>`
     : '';
   return L.divIcon({
     className: selected ? 'restaurant-marker is-selected' : 'restaurant-marker',

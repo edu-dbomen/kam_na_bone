@@ -4,7 +4,7 @@ import { useApp } from '../AppContext.js';
 import { restaurants } from '../data.js';
 import { classes, euro, matchesQuery, matchingDishes, meters, passesFilters, plural, street } from '../lib.js';
 import CuisineIcon from './CuisineIcon.jsx';
-import { DishName, FavButton, Icon, MatchedDishes, NoResults, OpenStatus } from './ui.jsx';
+import { DishName, FavButton, FavouritesTitle, Icon, MatchedDishes, NoResults, OpenStatus } from './ui.jsx';
 
 export default function RestaurantList() {
   const { query, filters, saved, desktop, clearFilters } = useApp();
@@ -26,7 +26,7 @@ export default function RestaurantList() {
 
   return (
     <div id="home-cards">
-      {hasFavourites && <Title>Priljubljeni</Title>}
+      {hasFavourites && <Title><FavouritesTitle /></Title>}
       {favourites.map(r => <Item key={r.id} restaurant={r} />)}
       {hiddenFavourites > 0 && (
         <p className="hidden-favs">
@@ -38,7 +38,7 @@ export default function RestaurantList() {
           ])} zaradi filtrov. <button className="link" onClick={clearFilters}>Počisti filtre</button>
         </p>
       )}
-      {others.length > 0 && <Title>{hasFavourites ? 'Ostali lokali' : 'Vsi lokali'}</Title>}
+      {others.length > 0 && <Title divided={hasFavourites}>{hasFavourites ? 'Ostali lokali' : 'Vsi lokali'}</Title>}
       {others.map(r => <Item key={r.id} restaurant={r} />)}
     </div>
   );
@@ -46,8 +46,8 @@ export default function RestaurantList() {
 
 // ---- Phone: cards that expand to show the menu ----
 
-function CardsTitle({ children }) {
-  return <h3 className="home-section">{children}</h3>;
+function CardsTitle({ children, divided }) {
+  return <h3 className={classes('home-section', divided && 'divided')}>{children}</h3>;
 }
 
 function Card({ restaurant: r }) {
@@ -85,13 +85,18 @@ function Card({ restaurant: r }) {
 
 // ---- Desktop: a table with up to three dishes per row ----
 
-function TableTitle({ children }) {
+function TableTitle({ children, divided }) {
   return (
-    <div className="board-head">
+    <div className={classes('board-head', divided && 'divided')}>
       <h3 className="board-title">{children}</h3>
-      <span className="span3" aria-hidden="true">Meni dneva</span>
-      <span className="num" aria-hidden="true">Doplačilo</span>
-      <span className="num" aria-hidden="true">Razdalja</span>
+      {/* The column names are shown once, at the top. */}
+      {!divided && (
+        <>
+          <span className="span3" aria-hidden="true">Meni dneva</span>
+          <span className="num" aria-hidden="true">Doplačilo</span>
+          <span className="num" aria-hidden="true">Razdalja</span>
+        </>
+      )}
     </div>
   );
 }

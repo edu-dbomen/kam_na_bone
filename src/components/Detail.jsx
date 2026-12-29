@@ -64,8 +64,8 @@ export default function Detail({ id }) {
           <div className="detail-actions">
             <a className="btn" href={directionsUrl} target="_blank" rel="noreferrer">Pot do lokala</a>
             <button className="btn" onClick={share}>Deli</button>
-            <button className="btn" aria-pressed={isSaved} onClick={() => toggleSaved(r)}>
-              {isSaved ? '★ Shranjeno' : '☆ Shrani'}
+            <button className="btn save" aria-pressed={isSaved} onClick={() => toggleSaved(r)}>
+              <Icon name="star" />{isSaved ? 'Priljubljen' : 'Shrani'}
             </button>
           </div>
         </div>

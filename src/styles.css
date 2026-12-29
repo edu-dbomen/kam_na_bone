@@ -29,6 +29,9 @@ h2 { font-size: 16px; font-weight: 600; }
 .home-actions { display: flex; gap: 8px; flex-shrink: 0; }
 .home-actions .filter-btn { min-height: 40px; padding-inline: 14px; border-radius: 10px; }
 .home-section { font-size: 13px; font-weight: 600; color: var(--muted); margin: 18px 2px 8px; }
+/* The line between favourites and the other restaurants. */
+.home-section.divided, .board-head.divided { border-top: 1px solid #c3ccd6; padding-top: 14px; }
+.results-list > .home-section:first-child { margin-top: 0; }
 .home-top + #home-cards > .home-section:first-child { margin-top: 0; }
 .filter-btn { position: relative; }
 .filter-badge { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--blue); color: white; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
@@ -48,7 +51,11 @@ h2 { font-size: 16px; font-weight: 600; }
 .card-sub .dist .icon { width: 16px; height: 16px; transition: transform .15s; }
 .home-card.is-expanded .dist .icon { transform: rotate(180deg); }
 .fav { flex: 0 0 48px; width: 48px; font-size: 22px; line-height: 1; color: #8f989f; display: grid; place-items: center; }
-.fav[aria-pressed="true"] { color: var(--blue); }
+.fav .icon { width: 1em; height: 1em; }
+.fav[aria-pressed="true"], .btn.save[aria-pressed="true"], .fav-title { color: var(--blue); }
+.fav[aria-pressed="true"] .icon, .btn.save[aria-pressed="true"] .icon, .fav-title .icon { fill: currentColor; }
+.fav-title { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.fav-title .icon { width: 1.1em; height: 1.1em; }
 .home-card.closed h3, .home-card.closed .price { color: var(--muted); }
 .card-heading { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
 .card-heading h3 { font-size: 17px; font-weight: 600; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -97,7 +104,6 @@ h2 { font-size: 16px; font-weight: 600; }
 .result-card .meta { white-space: nowrap; font-size: 13px; }
 .result-card .right { text-align: right; white-space: nowrap; font-size: 13px; }
 .result-card .right .icon { width: 13px; height: 13px; margin-right: 5px; }
-.saved-star { color: var(--blue); }
 .filter-header { height: 76px; flex: 0 0 76px; display: flex; align-items: center; justify-content: space-between; padding: 10px 20px; background: var(--bg); z-index: 1; }
 .filter-header h1 { font-size: 16px; }
 .link { color: #0056c9; padding: 8px; font-size: 14px; }
@@ -153,6 +159,8 @@ input[type="range"]::-moz-range-thumb { box-sizing: border-box; width: var(--thu
 .detail-intro .status { margin-top: 4px; font-size: 14px; color: var(--muted); }
 .detail-actions { display: flex; gap: 8px; margin-top: 13px; }
 .detail-actions .btn { flex: 1; min-width: 0; min-height: 44px; padding: 0 8px; font-size: 14px; font-weight: 400; background: #eef4fe; white-space: nowrap; }
+.detail-actions .btn.save { gap: 5px; }
+.detail-actions .btn.save[aria-pressed="true"] { font-weight: 600; }
 .panel { margin: 14px 16px 0; background: white; border: 1px solid #e0e2e4; border-radius: 16px; padding: 11px 16px 14px; }
 .day-nav { display: flex; align-items: center; justify-content: space-between; margin: 0 -7px 5px; }
 .day-nav .link { font-size: 13px; padding: 4px 7px; display: flex; align-items: center; gap: 3px; }
