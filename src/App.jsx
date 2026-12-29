@@ -9,15 +9,19 @@ import Explore from './components/Explore.jsx';
 import Filters from './components/Filters.jsx';
 import Detail from './components/Detail.jsx';
 
+// The list (home) or the map (explore), whichever was used last. The first visit starts on the map.
+const LAST_PAGE_KEY = 'kam-last-page';
+const lastPage = () => (localStorage.getItem(LAST_PAGE_KEY) === 'home' ? 'home' : 'explore');
+
 // A route is { page, id, from }: page is home, explore, filters or detail;
 // id is the restaurant on the detail page; from is the page that "back" returns to.
 function routeFromUrl() {
   if (history.state) return history.state;
   const [page, id] = location.hash.slice(1).split('/');
-  if (page === 'restaurant' && restaurants.some(r => r.id === id)) return { page: 'detail', id, from: 'home' };
-  if (page === 'explore') return { page: 'explore' };
-  if (page === 'filters') return { page: 'filters', from: 'home' };
-  return { page: 'home' };
+  if (page === 'restaurant' && restaurants.some(r => r.id === id)) return { page: 'detail', id, from: lastPage() };
+  if (page === 'home' || page === 'explore') return { page };
+  if (page === 'filters') return { page: 'filters', from: lastPage() };
+  return { page: lastPage() };
 }
 
 const urlFor = route => (route.page === 'detail' ? `#restaurant/${route.id}` : `#${route.page}`);
@@ -34,10 +38,15 @@ export default function App() {
 
   // Browser back/forward buttons.
   useEffect(() => {
+    history.replaceState(route, ''); // so "back" returns to the page the app opened on
     const onPopState = () => setRoute(routeFromUrl());
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
+
+  useEffect(() => {
+    if (route.page === 'home' || route.page === 'explore') localStorage.setItem(LAST_PAGE_KEY, route.page);
+  }, [route]);
 
   useEffect(() => {
     const restaurant = restaurants.find(r => r.id === route.id);
