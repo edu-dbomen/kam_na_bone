@@ -1,4 +1,5 @@
 // Small building blocks used on several screens.
+import { useState } from 'react';
 import { useApp } from '../AppContext.js';
 import { activeFilterCount, classes, matchingDishes } from '../lib.js';
 
@@ -56,12 +57,17 @@ export function SurpriseButton() {
   return <button className="btn" onClick={surprise}><Icon name="dice" />Preseneti me</button>;
 }
 
+// Under the mouse the stars fill in as a preview. A click shows the real value again.
 export function StarPicker({ value, onChange, label }) {
+  const [hovered, setHovered] = useState(0);
+  const filled = hovered || value;
   return (
-    <div className="star-picker" role="group" aria-label={label}>
+    <div className="star-picker" role="group" aria-label={label} onPointerLeave={() => setHovered(0)}>
       {[1, 2, 3, 4, 5].map(n => (
-        <button key={n} type="button" className={n <= value ? 'selected' : ''} aria-pressed={n === value}
-          aria-label={`${n} od 5 zvezdic`} onClick={() => onChange(n)}>★</button>
+        <button key={n} type="button" className={n <= filled ? 'selected' : ''} aria-pressed={n === value}
+          aria-label={`${n} od 5 zvezdic`}
+          onPointerEnter={e => e.pointerType === 'mouse' && setHovered(n)}
+          onClick={() => { setHovered(0); onChange(n); }}>★</button>
       ))}
     </div>
   );

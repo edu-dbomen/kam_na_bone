@@ -52,10 +52,10 @@ export default function Detail({ id }) {
         <div className="detail-intro">
           <h1>{r.name}</h1>
           <p className="meta">
-            {r.cuisine}{r.cuisine === 'Domača' && ' hrana'} - {meters(r.distance)}
+            {r.cuisine}{r.cuisine === 'Domača' && ' hrana'}
             {' - '}{r.rating.toFixed(1).replace('.', ',')} ★ ({r.reviewCount + myReviews.length})
           </p>
-          <p className="meta">{street(r)}</p>
+          <p className="meta">{street(r)} - {meters(r.distance)}</p>
           <p className="status">
             {r.open ? <span className="open">Odprto do {r.closes}</span> : 'Zaprto, odpre jutri ob 10:00'}
             {' - '}doplačilo {euro(r.price)}

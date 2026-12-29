@@ -184,6 +184,7 @@ input[type="range"]::-moz-range-thumb { box-sizing: border-box; width: var(--thu
 .review-form .star-picker { justify-content: center; gap: 14px; margin: 15px 0 7px; }
 .review-form .star-picker button { font-size: 40px; height: 42px; width: 42px; }
 .rating-caption { text-align: center; font-size: 13px; color: #5b636b; margin: 10px 0 19px; }
+.rating-caption.missing { color: #c72c47; font-weight: 600; }
 .field { width: 100%; background: white; border: 1px solid #d7d9dc; border-radius: 12px; color: var(--ink); padding: 13px 14px; font-size: 14px; }
 .field::placeholder { color: #929799; }
 input.field { height: 48px; }

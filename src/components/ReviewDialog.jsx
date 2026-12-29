@@ -1,12 +1,14 @@
 // "Oddaj mnenje" form in a native <dialog>, which handles focus, Escape and the backdrop for us.
 import { useEffect, useRef, useState } from 'react';
+import { classes } from '../lib.js';
 import { Icon, StarPicker } from './ui.jsx';
 
-const CAPTIONS = ['', 'Šibko', 'Zadovoljivo', 'Dobro', 'Zelo dobro', 'Odlično'];
+const CAPTIONS = ['Izberi oceno', 'Šibko', 'Zadovoljivo', 'Dobro', 'Zelo dobro', 'Odlično'];
 
 export default function ReviewDialog({ restaurant, onSubmit, onClose }) {
   const dialog = useRef(null);
-  const [rating, setRating] = useState(4);
+  const [rating, setRating] = useState(0); // 0 = not chosen yet
+  const [ratingMissing, setRatingMissing] = useState(false);
   const [name, setName] = useState('');
   const [text, setText] = useState('');
 
@@ -16,6 +18,7 @@ export default function ReviewDialog({ restaurant, onSubmit, onClose }) {
 
   function submit(event) {
     event.preventDefault();
+    if (rating === 0) return setRatingMissing(true);
     onSubmit({ name: name.trim(), rating, text: text.trim(), when: 'danes' });
   }
 
@@ -34,7 +37,9 @@ export default function ReviewDialog({ restaurant, onSubmit, onClose }) {
         </header>
         <form className="review-form" onSubmit={submit}>
           <StarPicker value={rating} onChange={setRating} label="Tvoja ocena" />
-          <p className="rating-caption">{CAPTIONS[rating]}</p>
+          <p className={classes('rating-caption', ratingMissing && rating === 0 && 'missing')} role="status">
+            {ratingMissing && rating === 0 ? 'Za oddajo mnenja izberi oceno.' : CAPTIONS[rating]}
+          </p>
           <input className="field" aria-label="Tvoje ime" placeholder="Tvoje ime" autoComplete="given-name"
             maxLength={60} required pattern=".*\S.*" title="Vpiši svoje ime."
             value={name} onChange={e => setName(e.target.value)} />
