@@ -1,5 +1,5 @@
-// The filters screen. Changes are kept in a draft and applied with the button at the bottom.
-// On desktop, when opened from the list, it is a sidebar next to the list and applies every change at once.
+// The filters screen. Every change applies at once, so the X, the button and the browser's back all just close the screen.
+// On desktop it is a sidebar next to the list or the map, whichever it was opened from.
 import { useRef, useState } from 'react';
 import { useApp } from '../AppContext.js';
 import { CUISINES, DIETS } from '../data.js';
@@ -27,15 +27,12 @@ const priceText = p => (p >= MAX_PRICE ? 'brez omejitve' : p <= 0 ? 'brez dopla�
 
 export default function Filters() {
   const { desktop, route, navigate, query, filters, setFilters } = useApp();
-  const [draft, setDraft] = useState(filters ?? NO_FILTERS);
   const [dietsOpen, setDietsOpen] = useState(false);
-  const live = desktop && route.from === 'home';
-  const f = live ? filters ?? NO_FILTERS : draft; // what the form shows
+  const besideList = desktop && route.from === 'home';
+  const f = filters ?? NO_FILTERS; // what the form shows
 
   function change(changes) {
-    const next = { ...f, ...changes };
-    if (live) setFilters(nullIfEmpty(next));
-    else setDraft(next);
+    setFilters(nullIfEmpty({ ...f, ...changes }));
   }
 
   function changeDistance(position, usingKeys) {
@@ -47,18 +44,13 @@ export default function Filters() {
 
   const close = () => navigate(route.from);
 
-  function apply() {
-    setFilters(nullIfEmpty(draft));
-    close();
-  }
-
   const results = findRestaurants(query, f);
 
   return (
     <section className="screen" aria-label="Filtri">
       <header className="filter-header">
         {desktop
-          ? <button className="icon-btn" onClick={close}>{live ? <><Icon name="close" />Skrij filtre</> : <><Icon name="left" />Zemljevid</>}</button>
+          ? <button className="icon-btn" onClick={close}><Icon name="close" />Skrij filtre</button>
           : <button className="icon-btn" onClick={close} aria-label="Zapri filtre"><Icon name="close" /></button>}
         <h1>Filtri</h1>
         <button className="link" onClick={() => change(NO_FILTERS)}>Ponastavi</button>
@@ -129,12 +121,13 @@ export default function Filters() {
       </div>
 
       <footer className="footer">
-        <button className="btn primary" onClick={live ? close : apply}>
-          {live ? 'Končano' : `Prikaži ${plural(results.length, ['lokal', 'lokala', 'lokale', 'lokalov'])}`}
+        {/* Beside the list, the number of results is already shown above it. */}
+        <button className="btn primary" onClick={close}>
+          {besideList ? 'Končano' : `Prikaži ${plural(results.length, ['lokal', 'lokala', 'lokale', 'lokalov'])}`}
         </button>
       </footer>
 
-      {desktop && live && (
+      {desktop && besideList && (
         <section className="filter-results scroll home-content" aria-label="Seznam lokalov">
           <div className="home-top">
             <h2>{homeHeading(query)}</h2>
@@ -143,9 +136,9 @@ export default function Filters() {
           <RestaurantList />
         </section>
       )}
-      {desktop && !live && (
+      {desktop && !besideList && (
         <div className="overview-map desktop-map">
-          <RestaurantMap restaurants={findRestaurants(query, filters)} />
+          <RestaurantMap restaurants={results} />
         </div>
       )}
     </section>
