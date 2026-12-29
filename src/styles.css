@@ -45,14 +45,15 @@ h2 { font-size: 16px; font-weight: 600; }
 .card-sub { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 3px; }
 .card-sub .meta { margin: 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .card-sub .dist { display: flex; align-items: center; gap: 2px; white-space: nowrap; color: var(--muted); font-size: 13px; }
-.card-sub .icon { width: 16px; height: 16px; transition: transform .15s; }
-.home-card.is-expanded .card-sub .icon { transform: rotate(180deg); }
+.card-sub .dist .icon { width: 16px; height: 16px; transition: transform .15s; }
+.home-card.is-expanded .dist .icon { transform: rotate(180deg); }
 .fav { flex: 0 0 48px; width: 48px; font-size: 22px; line-height: 1; color: #8f989f; display: grid; place-items: center; }
 .fav[aria-pressed="true"] { color: var(--blue); }
 .home-card.closed h3, .home-card.closed .price { color: var(--muted); }
 .card-heading { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
 .card-heading h3 { font-size: 17px; font-weight: 600; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .price { font-weight: 600; white-space: nowrap; }
+.icon.cuisine-icon { width: 1.25em; height: 1.25em; margin-right: .35em; vertical-align: -.25em; }
 .meta { color: var(--muted); font-size: 13px; margin-top: 3px; }
 .open { color: var(--green); }
 .home-menu { border-top: 1px solid #ececec; margin: 0 16px; padding: 8px 0 12px; font-size: 15px; line-height: 1.8; }
@@ -202,12 +203,12 @@ textarea.field { display: block; resize: none; height: 112px; padding-bottom: 29
 .locate, .detail-map .back { z-index: 1; }
 .leaflet-container { font-family: 'Inter Variable', Arial, sans-serif; }
 .restaurant-marker { background: none; border: 0; }
-.restaurant-marker svg { width: 26px; height: 38px; filter: drop-shadow(0 2px 2px #0004); }
+.restaurant-marker svg { display: block; width: 32px; height: 47px; filter: drop-shadow(0 2px 2px #0004); }
 .leaflet-tooltip.restaurant-label { padding: 3px 6px; border-radius: 2px; color: #25292b; font-size: 12px; box-shadow: 0 1px 3px #0003; }
 .leaflet-tooltip.restaurant-label::before { display: none; }
 .restaurant-marker svg { transition: transform .15s; transform-origin: bottom center; }
 .restaurant-marker.is-highlighted svg { transform: scale(1.1); }
-.restaurant-marker.is-highlighted path:first-child { fill: #1a78ad; }
+.restaurant-marker.is-highlighted path:first-child { fill: var(--blue); }
 /* Bold only: same size and position, so the label does not move. */
 .leaflet-tooltip.restaurant-label.is-selected { font-weight: 700; color: #000; }
 .leaflet-tooltip.fri-label { background: #394343; border: 0; color: white; font-weight: 600; }

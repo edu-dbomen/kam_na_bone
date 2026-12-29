@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../AppContext.js';
 import { DAYS, restaurants, sampleReviews } from '../data.js';
 import { euro, meters, plural, street } from '../lib.js';
+import CuisineIcon from './CuisineIcon.jsx';
 import RestaurantMap from './RestaurantMap.jsx';
 import ReviewDialog from './ReviewDialog.jsx';
 import { DishName, Icon } from './ui.jsx';
@@ -52,7 +53,7 @@ export default function Detail({ id }) {
         <div className="detail-intro">
           <h1>{r.name}</h1>
           <p className="meta">
-            {r.cuisine}{r.cuisine === 'Domača' && ' hrana'}
+            <CuisineIcon type={r.cuisine} />{r.cuisine}{r.cuisine === 'Domača' && ' hrana'}
             {' - '}{r.rating.toFixed(1).replace('.', ',')} ★ ({r.reviewCount + myReviews.length})
           </p>
           <p className="meta">{street(r)} - {meters(r.distance)}</p>

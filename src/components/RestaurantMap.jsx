@@ -6,6 +6,7 @@ import { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import { useApp } from '../AppContext.js';
 import { FRI } from '../data.js';
+import { PATHS } from './CuisineIcon.jsx';
 import { Icon } from './ui.jsx';
 
 const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
@@ -32,16 +33,21 @@ function createLeaflet(map, center, zoom) {
   map.pins = L.layerGroup().addTo(map.leaflet);
 }
 
-function pinIcon(selected, saved) {
-  const color = selected ? '#c72c47' : '#258fc5';
-  const inner = saved
-    ? '<path fill="white" d="M13 5.6l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6z"/>'
-    : '<circle cx="13" cy="12" r="4.7" fill="white"/>';
+// The pin shows the type of food. Favourites also get a small star in the corner.
+function pinIcon(restaurant, selected, saved) {
+  const color = selected ? '#c72c47' : '#1f7fb0';
+  const star = saved
+    ? `<circle cx="23" cy="4" r="6" fill="white" stroke="${color}" stroke-width="1.2"/>
+       <path fill="${color}" transform="translate(23 4.2) scale(.72) translate(-13 -11.8)" d="M13 5.6l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6z"/>`
+    : '';
   return L.divIcon({
     className: selected ? 'restaurant-marker is-selected' : 'restaurant-marker',
-    iconSize: [26, 38],
-    iconAnchor: [13, 38], // the pin's tip
-    html: `<svg viewBox="0 0 26 38" aria-hidden="true"><path fill="${color}" d="M13 0C5.8 0 0 5.8 0 13c0 9 13 25 13 25s13-16 13-25C26 5.8 20.2 0 13 0Z"/>${inner}</svg>`,
+    iconSize: [32, 47],
+    iconAnchor: [16, 47], // the pin's tip
+    html: `<svg viewBox="0 0 26 38" overflow="visible" aria-hidden="true">
+      <path fill="${color}" d="M13 0C5.8 0 0 5.8 0 13c0 9 13 25 13 25s13-16 13-25C26 5.8 20.2 0 13 0Z"/>
+      <path transform="translate(5.2 4.7) scale(.65)" fill="none" stroke="white" stroke-width="2.1"
+        stroke-linecap="round" stroke-linejoin="round" d="${PATHS[restaurant.cuisine]}"/>${star}</svg>`,
   });
 }
 
@@ -93,7 +99,7 @@ export default function RestaurantMap({ restaurants, selectedId, highlightedId, 
     markers.current = {};
     for (const r of restaurants) {
       const isSelected = r.id === selectedId;
-      const marker = L.marker(r.coords, { icon: pinIcon(isSelected, saved.includes(r.id)), title: r.name, alt: r.name })
+      const marker = L.marker(r.coords, { icon: pinIcon(r, isSelected, saved.includes(r.id)), title: r.name, alt: r.name })
         .on('click', () => handlers.current.navigate('detail', r.id))
         .addTo(map.pins);
       // While a restaurant is selected, only its name is shown.
@@ -101,7 +107,7 @@ export default function RestaurantMap({ restaurants, selectedId, highlightedId, 
         marker.bindTooltip(r.name, {
           permanent: true,
           direction: 'right',
-          offset: [12, -25],
+          offset: [15, -31],
           className: isSelected ? 'restaurant-label is-selected' : 'restaurant-label',
         });
       }

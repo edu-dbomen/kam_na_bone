@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useApp } from '../AppContext.js';
 import { restaurants } from '../data.js';
 import { classes, euro, matchesQuery, matchingDishes, meters, passesFilters, plural, street } from '../lib.js';
+import CuisineIcon from './CuisineIcon.jsx';
 import { DishName, FavButton, Icon, MatchedDishes, NoResults, OpenStatus } from './ui.jsx';
 
 export default function RestaurantList() {
@@ -61,7 +62,7 @@ function Card({ restaurant: r }) {
             <span className="price">{euro(r.price)}</span>
           </div>
           <div className="card-sub">
-            <span className="meta">{r.cuisine} - <OpenStatus restaurant={r} /></span>
+            <span className="meta"><CuisineIcon type={r.cuisine} />{r.cuisine} - <OpenStatus restaurant={r} /></span>
             <span className="dist">{meters(r.distance)}<Icon name="down" /></span>
           </div>
           {!expanded && <MatchedDishes restaurant={r} />}
@@ -105,7 +106,7 @@ function TableRow({ restaurant: r }) {
       <FavButton restaurant={r} />
       <div>
         <button className="board-name" onClick={() => navigate('detail', r.id)}>{r.name}</button>
-        <div className="meta">{r.cuisine} - <OpenStatus restaurant={r} /></div>
+        <div className="meta"><CuisineIcon type={r.cuisine} />{r.cuisine} - <OpenStatus restaurant={r} /></div>
       </div>
       {[0, 1, 2].map(i => (
         <div key={i} className={classes('dish-cell', matched.includes(dishes[i]) && 'matched')}

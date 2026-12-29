@@ -91,7 +91,8 @@ export const restaurants = [
   },
 ];
 
-export const CUISINES = ['Kitajska', 'Pica', 'Burgerji', 'Tradicionalna', 'Kebab', 'Mehiška', 'Domača', 'Veganska', 'Sendviči', 'Indijska', 'Morska hrana', 'Zajtrk', 'Hitra hrana', 'Orientalska'];
+// Vegan is a diet (see DIETS), not a type of food, so it is not listed here.
+export const CUISINES = ['Kitajska', 'Pica', 'Burgerji', 'Tradicionalna', 'Kebab', 'Mehiška', 'Domača', 'Sendviči', 'Indijska', 'Morska hrana', 'Zajtrk', 'Hitra hrana', 'Orientalska'];
 
 export const DIETS = ['Vegetarijansko', 'Vegansko', 'Brez glutena', 'Brez laktoze', 'Halal', 'Alergija na oreščke', 'Alergija na morsko hrano'];
 

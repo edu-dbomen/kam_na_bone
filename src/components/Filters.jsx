@@ -6,6 +6,7 @@ import { CUISINES, DIETS } from '../data.js';
 import {
   euro, findRestaurants, homeHeading, MAX_PRICE, meters, NO_FILTERS, nullIfEmpty, plural, toggleItem,
 } from '../lib.js';
+import CuisineIcon from './CuisineIcon.jsx';
 import RestaurantList from './RestaurantList.jsx';
 import RestaurantMap from './RestaurantMap.jsx';
 import { Icon, StarPicker } from './ui.jsx';
@@ -62,7 +63,7 @@ export default function Filters() {
           <div className="chips">
             {CUISINES.map(c => (
               <button key={c} className="chip" aria-pressed={f.cuisines.includes(c)}
-                onClick={() => change({ cuisines: toggleItem(f.cuisines, c) })}>{c}</button>
+                onClick={() => change({ cuisines: toggleItem(f.cuisines, c) })}><CuisineIcon type={c} />{c}</button>
             ))}
           </div>
         </section>
