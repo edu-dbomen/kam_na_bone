@@ -3,7 +3,7 @@ import { useRef, useState } from 'react';
 import { useApp } from '../AppContext.js';
 import { classes, euro, findRestaurants, meters, NO_FILTERS, nullIfEmpty, plural, sortRestaurants } from '../lib.js';
 import RestaurantMap from './RestaurantMap.jsx';
-import { FilterButton, Icon, NoResults, OpenStatus, SearchBox } from './ui.jsx';
+import { FilterButton, Icon, MatchedDishes, NoResults, OpenStatus, SearchBox } from './ui.jsx';
 
 const DISTANCES = [100, 500, 1000, 2000, 5000];
 
@@ -92,6 +92,7 @@ function ResultCard({ restaurant: r, onHover }) {
       <div>
         <h3>{saved.includes(r.id) && <span className="saved-star">★ </span>}{r.name}</h3>
         <div className="meta">{r.cuisine} - <OpenStatus restaurant={r} /></div>
+        <MatchedDishes restaurant={r} />
       </div>
       <div className="right">
         <div className="price"><Icon name="wallet" />{euro(r.price)}</div>

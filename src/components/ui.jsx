@@ -1,6 +1,6 @@
 // Small building blocks used on several screens.
 import { useApp } from '../AppContext.js';
-import { activeFilterCount, classes } from '../lib.js';
+import { activeFilterCount, classes, matchingDishes } from '../lib.js';
 
 const ICONS = {
   search: <><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" /></>,
@@ -28,7 +28,7 @@ export function SearchBox({ className }) {
   return (
     <label className={classes('search', className)}>
       <Icon name="search" />
-      <input type="search" aria-label="Išči lokale ali jedi" placeholder="Kam na bone?" autoComplete="off"
+      <input type="search" aria-label="Išči po jedi, lokalu ali ulici" placeholder="Jed, lokal ali ulica" autoComplete="off"
         value={query} onChange={e => search(e.target.value)} />
       {query && (
         <button type="button" className="clear" aria-label="Počisti iskanje" onClick={() => search('')}>
@@ -86,6 +86,20 @@ export function OpenStatus({ restaurant }) {
 
 export function DishName({ dish }) {
   return <>{dish.name}{dish.vegi && <span className="vegi">vegi</span>}</>;
+}
+
+// Shows on a card which dishes match the search, two at most.
+export function MatchedDishes({ restaurant }) {
+  const { query } = useApp();
+  const dishes = matchingDishes(restaurant, query);
+  if (dishes.length === 0) return null;
+  return (
+    <div className="matched-dishes">
+      {!restaurant.open && 'Jutri: '}
+      {dishes.slice(0, 2).map(d => d.name).join(' · ')}
+      {dishes.length > 2 && ` +${dishes.length - 2}`}
+    </div>
+  );
 }
 
 export function NoResults() {

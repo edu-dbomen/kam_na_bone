@@ -60,6 +60,9 @@ h2 { font-size: 16px; font-weight: 600; }
 .home-menu .open-detail { display: inline-flex; align-items: center; gap: 4px; padding: 6px 0 0; font-weight: 600; }
 .home-menu .open-detail .icon { width: 15px; height: 15px; }
 .vegi { color: var(--muted); font-size: 13px; margin-left: 5px; }
+.matched-dishes { color: var(--blue); font-size: 13px; line-height: 1.35; margin-top: 4px; }
+.dish-cell.matched { font-weight: 600; }
+.dish-cell.matched .vegi { font-weight: 400; }
 .footer { flex: 0 0 auto; padding: 11px 16px 15px; padding-bottom: max(15px, env(safe-area-inset-bottom)); border-top: 1px solid #e5e9ef; background: #fff; display: flex; gap: 10px; z-index: 3; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #bfc5cb; background: #e8f1fa; border-radius: 12px; color: var(--blue); min-height: 48px; padding: 0 12px; font-weight: 600; text-decoration: none; }
 .btn.primary { color: white; background: var(--blue); border-color: var(--blue); }
@@ -262,6 +265,7 @@ textarea.field { display: block; resize: none; height: 112px; padding-bottom: 29
   .fav:hover { color: var(--blue); }
   .home-menu { margin: 0 calc(18 * var(--d)); padding: calc(8 * var(--d)) 0 calc(12 * var(--d)); font-size: calc(15 * var(--d)); }
   .vegi { font-size: calc(13 * var(--d)); }
+  .matched-dishes { font-size: calc(13 * var(--d)); }
   .home-actions { gap: calc(10 * var(--d)); }
   .home-actions .btn { flex: none; min-height: calc(44 * var(--d)); padding-inline: calc(18 * var(--d)); border-radius: calc(12 * var(--d)); }
   .home-actions .filter-badge { margin-left: 2px; }

@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../AppContext.js';
 import { DAYS, restaurants, sampleReviews } from '../data.js';
-import { euro, meters, plural } from '../lib.js';
+import { euro, meters, plural, street } from '../lib.js';
 import RestaurantMap from './RestaurantMap.jsx';
 import ReviewDialog from './ReviewDialog.jsx';
 import { DishName, Icon } from './ui.jsx';
@@ -55,6 +55,7 @@ export default function Detail({ id }) {
             {r.cuisine}{r.cuisine === 'Domača' && ' hrana'} - {meters(r.distance)}
             {' - '}{r.rating.toFixed(1).replace('.', ',')} ★ ({r.reviewCount + myReviews.length})
           </p>
+          <p className="meta">{street(r)}</p>
           <p className="status">
             {r.open ? <span className="open">Odprto do {r.closes}</span> : 'Zaprto, odpre jutri ob 10:00'}
             {' - '}doplačilo {euro(r.price)}

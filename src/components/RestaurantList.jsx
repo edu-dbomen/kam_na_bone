@@ -2,8 +2,8 @@
 import { useState } from 'react';
 import { useApp } from '../AppContext.js';
 import { restaurants } from '../data.js';
-import { classes, euro, matchesQuery, meters, passesFilters, plural } from '../lib.js';
-import { DishName, FavButton, Icon, NoResults, OpenStatus } from './ui.jsx';
+import { classes, euro, matchesQuery, matchingDishes, meters, passesFilters, plural, street } from '../lib.js';
+import { DishName, FavButton, Icon, MatchedDishes, NoResults, OpenStatus } from './ui.jsx';
 
 export default function RestaurantList() {
   const { query, filters, saved, desktop, clearFilters } = useApp();
@@ -64,11 +64,13 @@ function Card({ restaurant: r }) {
             <span className="meta">{r.cuisine} - <OpenStatus restaurant={r} /></span>
             <span className="dist">{meters(r.distance)}<Icon name="down" /></span>
           </div>
+          {!expanded && <MatchedDishes restaurant={r} />}
         </button>
         <FavButton restaurant={r} />
       </div>
       {expanded && (
         <div className="home-menu">
+          <div className="note">{street(r)}</div>
           {!r.open && <div className="note">Jutrišnji meni</div>}
           {r.dishes.map(dish => <div key={dish.name}><DishName dish={dish} /></div>)}
           <button className="link open-detail" onClick={() => navigate('detail', r.id)}>
@@ -94,7 +96,10 @@ function TableTitle({ children }) {
 }
 
 function TableRow({ restaurant: r }) {
-  const { navigate } = useApp();
+  const { navigate, query } = useApp();
+  // Dishes that match the search come first, because narrow tables hide the third column.
+  const matched = matchingDishes(r, query);
+  const dishes = [...matched, ...r.dishes.filter(d => !matched.includes(d))];
   return (
     <article className={classes('board-row', !r.open && 'closed')}>
       <FavButton restaurant={r} />
@@ -103,8 +108,9 @@ function TableRow({ restaurant: r }) {
         <div className="meta">{r.cuisine} - <OpenStatus restaurant={r} /></div>
       </div>
       {[0, 1, 2].map(i => (
-        <div key={i} className="dish-cell" title={r.dishes[i]?.name}>
-          {r.dishes[i] && <DishName dish={r.dishes[i]} />}
+        <div key={i} className={classes('dish-cell', matched.includes(dishes[i]) && 'matched')}
+          title={dishes[i] && `${dishes[i].name} (${dishes[i].sides})`}>
+          {dishes[i] && <DishName dish={dishes[i]} />}
         </div>
       ))}
       <div className="board-price">{euro(r.price)}</div>
