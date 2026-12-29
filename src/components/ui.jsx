@@ -1,7 +1,7 @@
 // Small building blocks used on several screens.
 import { useState } from 'react';
 import { useApp } from '../AppContext.js';
-import { activeFilterCount, classes, matchingDishes } from '../lib.js';
+import { activeFilterCount, classes, findRestaurants, matchingDishes } from '../lib.js';
 import CuisineIcon from './CuisineIcon.jsx';
 
 // The star that marks favourites. The map pins use this path too.
@@ -57,9 +57,12 @@ export function FilterButton({ className }) {
   );
 }
 
+// Opens a random restaurant that is open now and fits the search and filters.
 export function SurpriseButton() {
-  const { surprise } = useApp();
-  return <button className="btn" onClick={surprise}><Icon name="dice" />Preseneti me</button>;
+  const { query, filters, navigate } = useApp();
+  const options = findRestaurants(query, filters).filter(r => r.open);
+  const openRandom = () => navigate('detail', options[Math.floor(Math.random() * options.length)].id);
+  return <button className="btn" disabled={options.length === 0} onClick={openRandom}><Icon name="dice" />Preseneti me</button>;
 }
 
 // Under the mouse the stars fill in as a preview. A click shows the real value again.

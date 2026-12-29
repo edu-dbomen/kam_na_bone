@@ -74,7 +74,6 @@ The shared state is:
 | `sort` | The order chosen on the map screen | no |
 | `saved` | Ids of favourites | yes, `kam-saved` in localStorage |
 | `reviews` | Reviews written in this browser | yes, `kam-reviews` in localStorage |
-| `toast` | The short message at the bottom | no |
 
 `desktop` is also shared. It is true when the window is at least 900 px wide.
 
@@ -110,6 +109,8 @@ Search looks only at **today's** menu.
 
 Every change in `Filters.jsx` applies at once. The X and the "Prikaži" button both only close the screen.
 
+On the map screen, "Počisti filtre" above the list removes all filters at once (`clearFilters` in `App.jsx`). The search text stays.
+
 On a phone, a fade with an arrow shows while there are more filters below. `Filters.jsx` watches an empty element after the last filter to know when you have reached the end.
 
 `passesFilters` in `lib.js` decides if a restaurant fits. For types of food, one match is enough. For diets, the place must have all the chosen ones.
@@ -123,6 +124,8 @@ Leaflet is not a React library, so `RestaurantMap.jsx` connects the two:
 - **There is only one map in the whole app.** Each screen moves it into its own box. This way the map does not load again when you open a restaurant.
 - **Pins are redrawn** when the results, the selected restaurant or the favourites change.
 - **Name labels are hidden** when they would cover a pin or another label (`hideCrowdedLabels` in `mapPins.js`).
+
+On a phone the map is tall on the map screen and short on the restaurant screen. `Detail.jsx` animates its height, so the part below slides up instead of jumping.
 
 The screen decides which restaurants are on the map. The restaurant screen shows the search and filter results, plus the open restaurant if it is not one of them.
 

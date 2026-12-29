@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AppContext, useApp } from './AppContext.js';
 import { restaurants } from './data.js';
-import { findRestaurants, NO_FILTERS, toggleItem } from './lib.js';
+import { NO_FILTERS, toggleItem } from './lib.js';
 import { useMediaQuery, useStoredState } from './hooks.js';
 import { SearchBox } from './components/ui.jsx';
 import Home from './components/Home.jsx';
@@ -33,7 +33,6 @@ export default function App() {
   const [query, setQuery] = useState('');
   const [filters, setFilters] = useState(NO_FILTERS);
   const [sort, setSort] = useState('');
-  const [toast, setToast] = useState(null);
   const [saved, setSaved] = useStoredState('kam-saved', ['menza-bf']);
   const [reviews, setReviews] = useStoredState('kam-reviews', {}); // { restaurantId: [review, ...] }
 
@@ -54,12 +53,6 @@ export default function App() {
     document.title = restaurant ? `${restaurant.name} - Kam na bone?` : 'Kam na bone?';
   }, [route]);
 
-  useEffect(() => {
-    if (!toast) return;
-    const timer = setTimeout(() => setToast(null), 3000);
-    return () => clearTimeout(timer);
-  }, [toast]);
-
   function navigate(page, id) {
     // Filters and detail pages remember where they were opened from.
     const from = route.page === 'filters' || route.page === 'detail' ? route.from : route.page;
@@ -67,9 +60,6 @@ export default function App() {
     history.pushState(next, '', urlFor(next));
     setRoute(next);
   }
-
-  // Wrapped in an object so showing the same message twice still restarts the timer.
-  const showToast = text => setToast({ text });
 
   function search(text) {
     setQuery(text);
@@ -81,21 +71,9 @@ export default function App() {
 
   function addReview(restaurantId, review) {
     setReviews({ ...reviews, [restaurantId]: [review, ...(reviews[restaurantId] ?? [])] });
-    showToast('Hvala! Tvoje mnenje je objavljeno.');
   }
 
-  function surprise() {
-    const options = findRestaurants(query, filters).filter(r => r.open);
-    if (options.length === 0) return showToast('Ni odprtih lokalov za izbrane filtre.');
-    const pick = options[Math.floor(Math.random() * options.length)];
-    navigate('detail', pick.id);
-    showToast(`Danes poskusi: ${pick.name}`);
-  }
-
-  function clearFilters() {
-    setFilters(NO_FILTERS);
-    showToast('Filtri so počiščeni.');
-  }
+  const clearFilters = () => setFilters(NO_FILTERS);
 
   function resetSearch() {
     setQuery('');
@@ -105,7 +83,7 @@ export default function App() {
 
   const app = {
     desktop, route, navigate, query, search, filters, setFilters, clearFilters, resetSearch,
-    sort, setSort, saved, toggleSaved, reviews, addReview, surprise, showToast,
+    sort, setSort, saved, toggleSaved, reviews, addReview,
   };
 
   return (
@@ -116,7 +94,6 @@ export default function App() {
         {route.page === 'explore' && <Explore />}
         {route.page === 'filters' && <Filters />}
         {route.page === 'detail' && <Detail key={route.id} id={route.id} />}
-        {toast && <div className="toast" role="status">{toast.text}</div>}
       </main>
     </AppContext.Provider>
   );

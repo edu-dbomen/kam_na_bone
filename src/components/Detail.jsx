@@ -1,5 +1,5 @@
 // One restaurant: map, info, the day's menu and reviews.
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../AppContext.js';
 import { dayLabel, dayName, LAST_DAY, menuFor, restaurants, sampleReviews } from '../data.js';
 import { euro, findRestaurants, meters, plural, street } from '../lib.js';
@@ -9,11 +9,25 @@ import ReviewDialog from './ReviewDialog.jsx';
 import { DishName, Icon, OpenStatus } from './ui.jsx';
 
 export default function Detail({ id }) {
-  const { desktop, route, navigate, query, filters, saved, toggleSaved, reviews, addReview, showToast } = useApp();
+  const { desktop, route, navigate, query, filters, saved, toggleSaved, reviews, addReview } = useApp();
   const [writingReview, setWritingReview] = useState(false);
+  const [copied, setCopied] = useState(false); // the link was copied
   const r = restaurants.find(x => x.id === id);
   const isSaved = saved.includes(id);
   const goBack = () => navigate(route.from);
+  const mapBox = useRef(null);
+  // Where the list on the map screen started. That screen is still on the page during the first render.
+  const [listTop] = useState(() => document.querySelector('.results-sheet')?.offsetTop);
+
+  // On a phone, slide from the map screen's layout to this one, so the part under the map doesn't jump.
+  useEffect(() => {
+    if (desktop || !listTop || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const slide = mapBox.current.animate(
+      { height: [`${listTop}px`, `${mapBox.current.offsetHeight}px`] },
+      { duration: 250, easing: 'ease-out' },
+    );
+    return () => slide.cancel();
+  }, []);
 
   // The map keeps showing only the search results, plus this restaurant if it is not one of them.
   const results = findRestaurants(query, filters);
@@ -25,7 +39,7 @@ export default function Detail({ id }) {
       await navigator.share({ title: `${r.name} - Kam na bone?`, url }).catch(() => {});
     } else {
       await navigator.clipboard.writeText(url);
-      showToast('Povezava je kopirana.');
+      setCopied(true);
     }
   }
 
@@ -34,7 +48,7 @@ export default function Detail({ id }) {
 
   // On a phone the map sits at the top of the page; on desktop it fills the right side.
   const map = (
-    <div className={desktop ? 'detail-map desktop-map' : 'detail-map'}>
+    <div ref={mapBox} className={desktop ? 'detail-map desktop-map' : 'detail-map'}>
       {/* Clicking the map closes the restaurant and stays on the map, wherever it was opened from. */}
       <RestaurantMap restaurants={onMap} selectedId={id} onDeselect={() => navigate('explore')} />
       {!desktop && <button className="icon-btn back" aria-label="Nazaj" onClick={goBack}><Icon name="back" /></button>}
@@ -64,7 +78,7 @@ export default function Detail({ id }) {
           </p>
           <div className="detail-actions">
             <a className="btn" href={directionsUrl} target="_blank" rel="noreferrer">Pot do lokala</a>
-            <button className="btn" onClick={share}>Deli</button>
+            <button className="btn" onClick={share}>{copied ? 'Kopirano' : 'Deli'}</button>
             <button className="btn save" aria-pressed={isSaved} onClick={() => toggleSaved(id)}>
               <Icon name="star" />{isSaved ? 'Priljubljen' : 'Shrani'}
             </button>

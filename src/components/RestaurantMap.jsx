@@ -28,7 +28,7 @@ function createLeaflet(center, zoom) {
 }
 
 export default function RestaurantMap({ restaurants, selectedId, highlightedId, onDeselect, onLocate }) {
-  const { saved, navigate, showToast } = useApp();
+  const { saved, navigate } = useApp();
   const box = useRef(null);
   const markers = useRef({}); // restaurant id -> Leaflet marker
   const selected = restaurants.find(r => r.id === selectedId);
@@ -109,7 +109,6 @@ export default function RestaurantMap({ restaurants, selectedId, highlightedId, 
 
   function locate() {
     leaflet.setView(FRI, 16);
-    showToast('Prikazana je okolica FRI.');
     onLocate?.();
   }
 
