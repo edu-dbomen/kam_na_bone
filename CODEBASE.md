@@ -110,9 +110,11 @@ Search looks only at **today's** menu.
 
 Every change in `Filters.jsx` applies at once. The X and the "Prikaži" button both only close the screen.
 
+On a phone, a fade with an arrow shows while there are more filters below. `Filters.jsx` watches an empty element after the last filter to know when you have reached the end.
+
 `passesFilters` in `lib.js` decides if a restaurant fits. For types of food, one match is enough. For diets, the place must have all the chosen ones.
 
-The distance slider is not even: short distances get more room, because they matter more. `POSITIONS` and `METRES` say which place on the slider means which distance, and `sliderFromDistance` and `distanceFromSlider` convert between the two. Both sliders snap to their labels when you use a mouse or finger, but not with the arrow keys.
+The distance slider is not even: short distances get more room, because they matter more. `POSITIONS` and `METRES` say which place on the slider means which distance, and `sliderFromDistance` and `distanceFromSlider` convert between the two. Both sliders snap to their labels when you use a mouse or finger, but not with the arrow keys. A click on a label moves the slider there.
 
 ## The map
 

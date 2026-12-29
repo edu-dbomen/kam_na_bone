@@ -1,6 +1,6 @@
 // The filters screen. Every change applies at once, so the X, the button and the browser's back all just close the screen.
 // On desktop it is a sidebar next to the list or the map, whichever it was opened from.
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../AppContext.js';
 import { CUISINES, DIETS } from '../data.js';
 import { euro, findRestaurants, homeHeading, MAX_PRICE, meters, NO_FILTERS, plural, toggleItem } from '../lib.js';
@@ -34,11 +34,22 @@ const priceText = p => (p >= MAX_PRICE ? 'brez omejitve' : p <= 0 ? 'brez doplaÄ
 export default function Filters() {
   const { desktop, route, navigate, query, filters: f, setFilters } = useApp();
   const [dietsOpen, setDietsOpen] = useState(false);
+  const [moreBelow, setMoreBelow] = useState(false); // are there filters below the visible part?
+  const end = useRef(null); // an empty element after the last filter
   const besideList = desktop && route.from === 'home';
   const results = findRestaurants(query, f);
 
   const close = () => navigate(route.from);
   const change = changes => setFilters({ ...f, ...changes });
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => setMoreBelow(!entry.isIntersecting),
+      { root: end.current.parentElement },
+    );
+    observer.observe(end.current);
+    return () => observer.disconnect();
+  }, []);
 
   function changeDistance(position, usingKeys) {
     let distance = distanceFromSlider(position);
@@ -119,7 +130,15 @@ export default function Filters() {
             </div>
           )}
         </section>
+        <div ref={end} />
       </div>
+
+      {/* Phones show no scrollbar, so an arrow tells that there is more. */}
+      {!desktop && moreBelow && (
+        <div className="scroll-hint">
+          <button aria-label="PokaÅ¾i ostale filtre" onClick={() => end.current.scrollIntoView()}><Icon name="down" /></button>
+        </div>
+      )}
 
       <footer className="footer">
         {/* Beside the list, the number of results is already shown above it. */}
