@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash",
+      "Read(/**)",
+      "Edit(/**)",
+      "WebFetch",
+      "WebSearch"
+    ],
+    "ask": [
+      "Bash(docker *)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": true,
+    "allowUnsandboxedCommands": false,
+    "excludedCommands": [
+      "docker *"
+    ],
+    "filesystem": {
+      "allowWrite": [
+        "~/.m2"
+      ],
+      "denyRead": [
+        "~/"
+      ],
+      "allowRead": [
+        "/home/dbomen/zrelo_obdobje/School/7_sem/RSO/project",
+        "~/.m2",
+        "~/.gitconfig",
+        "~/.dotfiles/git",
+        "~/.claude/shell-snapshots",
+        "~/.claude/rm-guard"
+      ]
+    }
+  }
+}

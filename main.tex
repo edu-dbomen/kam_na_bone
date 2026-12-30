@@ -1,0 +1,146 @@
+%%
+%% UL FRI Human-Computer Interaction (2026/27) - Project Report Template
+%% Stripped-down ACM SIGCONF double-column layout (`nonacm` removes ACM copyright,
+%% DOI, ISBN, CCS concepts, and ACM Reference Format boilerplate).
+%%
+%% IMPORTANT: Do NOT add `review`, `anonymous`, or `manuscript` to \documentclass.
+%%
+\documentclass[sigconf, nonacm]{acmart}
+
+%% Ensure ACM boilerplate stays hidden and page numbers remain visible.
+\setcopyright{none}
+\settopmatter{printccs=false, printacmref=false, printfolios=true}
+
+\usepackage{subcaption}
+\usepackage{booktabs}
+
+%% Optional: uncomment for Slovenian language hyphenation and labels (e.g., Slika, Tabela).
+% \usepackage[slovene]{babel}
+
+\begin{document}
+
+%% Short title (in brackets) appears in page headers; omit if the full title is already short.
+\title[Kam na bone?]{Prenova iskalnika restavracij Študentske prehrane}
+
+%% Compact author block
+\author{Denis Balant, Nik Bažato, Domen Breznik, Borut Savec}
+\email{{\{db59676, nb9613, db00709, bs93205\}}@student.uni-lj.si}
+\affiliation{%
+  \institution{Group 6}
+  \institution{Univerza v Ljubljani, Fakulteta za računalništvo in informatiko}
+  \city{Ljubljana}
+  \country{Slovenija}
+}
+
+%% Concise author list for running page headers.
+\renewcommand{\shortauthors}{Group 6}
+
+\begin{abstract}
+Write a concise summary (150 to 250 words) covering the problem domain,
+user-centered design methodology, prototyping process,
+usability testing, and primary takeaways.
+\end{abstract}
+
+\keywords{Keyword 1, Keyword 2, Keyword 3}
+
+%% Optional Page 1 Teaser Figure:
+\begin{teaserfigure}
+  \centering
+  \includegraphics[width=\textwidth]{Figures/sampleteaser.pdf}
+  \vspace{-6mm}
+  \caption{Overview of the project idea or the final high-fidelity prototype.}
+  \label{fig:teaser}
+  \vspace{4mm}
+\end{teaserfigure}
+
+\maketitle
+
+%% NOTE: Delete these instructions before submitting your final PDF.
+{\color{blue}\textit{Note: The report can be written either in Slovene or in English (4 to 6 pages, excluding references and supplementary material / appendix). This template provides an example structure of the report, which may be adjusted as needed to fit your project. Delete this note and replace all template instructions with your text before submission.}}
+ 
+% -----------------------
+\section{Uvod}
+% Introduce the problem domain, motivation, limitations of current practices, project goals or research questions, and a brief overview of your solution. Include links or references to your live prototype and portfolio.
+Študent, ki se med predavanji odloča, kam na kosilo, lahko v spletnem imeniku Študentske prehrane že na seznamu lokalov primerja višino doplačil. Če ga zanima še, kaj v bližnjih lokalih danes ponujajo in do kdaj so odprti, mora odpreti stran vsakega lokala posebej. Pri izbiri med več lokali mora zato preklapljati med stranmi ali si zapomniti ponudbo vsakega od njih.
+
+Cilj projekta je bil izboljšati uporabniško izkušnjo pri iskanju informacij o študentski prehrani. Želeli smo ugotoviti, katere informacije študenti potrebujejo pri izbiri lokala, omogočiti učinkovitejše iskanje kot na obstoječi strani in študentom omogočiti, da ocenijo lokale in delijo svoje mnenje. Med cilje smo vključili tudi izboljšanje dostopnosti strani za uporabnike bralnikov zaslona in primerjalno študijo uporabnosti obstoječe in prenovljene strani.
+
+Na podlagi ugotovljenih potreb študentov smo razvili \href{https://edu-dbomen.github.io/kam_na_bone/}{interaktivni prototip \emph{Kam na bone?}}. Študenti lahko poiščejo bližnje lokale na seznamu ali zemljevidu ter dnevno ponudbo več lokalov primerjajo neposredno na seznamu.
+% TODO: Dodati povezavo do projektnega portfelja.
+
+% -----------------------
+\section{Sorodna dela}
+% Review existing systems (cover strengths, weaknesses, and transferable UI/UX patterns). Mention relevant HCI literature and guidelines that you followed or domain-specific studies guiding your work~\cite{exampleBook}.
+Spletni imenik Študentske prehrane~\cite{splet} omogoča iskanje lokalov po imenu in lokaciji ter prikaz na zemljevidu. Uporabnik lahko lokale razvrsti po imenu, ceni, oceni ali razdalji in izbor omeji na primer na lokale z brezmesno ponudbo. Na seznamu so ob naslovu lokala navedeni cena obroka, doplačilo in morebitna začasna zaprtja. S klikom na ime lokala uporabnik odpre stran z urnikom in jedilnikom, če ga je lokal objavil. Ob pregledu je bilo pri restavraciji \href{https://www.studentska-prehrana.si/sl/restaurant/Details/1827}{Fany \& Mary} mogoče izbirati med jedilniki za več dni, pri lokalu \href{https://www.studentska-prehrana.si/sl/restaurant/Details/1478}{ABI Falafel} pa je bilo namesto jedilnika prikazano obvestilo, da lokal nima vpisanih menijev.
+
+Tudi uradna mobilna aplikacija Študentska prehrana~\cite{aplikacija} omogoča iskanje po ceni in naslovu ter pregled odpiralnih časov. Za študente, ki se pogosto vračajo v iste lokale, je posebej uporabna možnost shranjevanja priljubljenih lokalov. V prototipu smo priljubljene lokale uvrstili na vrh seznama, da lahko študent že ob obisku strani preveri njihovo dnevno ponudbo.
+
+Pri zasnovi prototipa smo upoštevali dve načeli informacijske arhitekture~\cite{informacijskaArhitektura}. Načelo postopnega razkrivanja informacij smo uporabili pri prikazu lokalov na telefonu. Na kartici uporabnik najprej vidi ime lokala, vrsto hrane, doplačilo, razdaljo in podatek o tem, ali je lokal odprt. Če ga ponudba zanima, lahko kartico razširi in si ogleda dnevni jedilnik. Hkrati lahko razširi več kartic in tako primerja jedilnike, ne da bi zapustil seznam. Načelo večkratnega razvrščanja vsebin se kaže v različnih poteh do istega lokala: uporabnik ga lahko poišče po imenu ali jedi, ga izbere na zemljevidu ali pa s filtri omeji izbor glede na svoje prehranske zahteve.
+
+% -----------------------
+\section{Needfinding and Problem Definition}
+\subsection{Needfinding Methods and Participants}
+Describe your needfinding approach (interviews, contextual inquiry, surveys, baseline observation), sample size (N), participant demographics, recruitment process, etc.
+
+\subsection{Key Empirical Findings}
+Summarize quantitative findings (tables or charts) and qualitative observations supported by participant quotes.
+
+\subsection{Personas, User Needs, and Core Tasks}
+Present your data-driven personas, user roles, and main user needs traced to your needfinding data. Define your core user tasks (T1 Simple, T2 Moderate, T3 Complex) that shape the scope of your project.
+
+% -----------------------
+\section{Design and Implementation}
+
+\subsection{Ideation}
+Briefly explain how you generated and selected your ideas for the prototype (e.g., brainstorming methods, selection criteria, and key concept trade-offs).
+
+\subsection{Low-Fidelity Prototyping}
+Present your Week 8 paper prototypes with a figure, and summarize the early usability feedback that shaped your design moving forward.
+
+\subsection{Visual Design}
+Present key Figma screens, layout and visual hierarchy choices. Explain how low-fidelity testing insights or existing solutions informed your visual and interaction design.
+
+\subsection{High-Fidelity Prototyping}
+Describe the coded prototype, including your tech stack, realistic domain mock data, deployment setup, and any simulated or Wizard-of-Oz interactions.
+
+
+% -----------------------
+\section{Usability Evaluation and Iterative Refinement}
+\subsection{Evaluation Protocol and Study Design}
+Describe your evaluation setup and protocol, including the test device, collected metrics, informed consent, and reference core tasks (T1 to T3), etc. Outline your evaluation sequence (e.g., Cycle 1 of usability testing, followed by UI fixes, Cycle 2 of usability testing, etc.). If redesigning an existing system, explain how baseline comparisons were conducted. If your prototype did not change between lab and external sessions, you can merge the following subsections into a single evaluation subsection.
+
+\subsection{Cycle 1: Prototype v1}
+Report Cycle 1 participants (N, role/background), quantitative metrics
+in a task-level table (or a combined table with Cycle 2), and key usability issues ranked by severity
+(Critical, Moderate, Minor) with supporting observations or quotes.
+Conclude with the concrete UI/interaction changes implemented to create v2
+(try to include a before/after figure).
+
+\subsection{Cycle 2: Prototype v2}
+Report Cycle 2 participants (N external target users, demographics,
+recruitment), quantitative metrics on your v2 prototype and on baseline systems (if redesigning an existing system). Results of Cycle 1 and Cycle 2 can be presented in a single table (along with the existing baseline system). However, the results of v1 and v2 should not be pooled into the same average if the interface changed between rounds. Present any remaining or newly uncovered issues ranked by severity. Document any final refinements made after Cycle 2. 
+
+% -----------------------
+\section{Discussion and Limitations}
+\subsection{Discussion}
+Interpret how your findings address the initial user needs and reflect on major design trade-offs (e.g., simplicity vs. configurability, multi-role workflows).
+
+\subsection{Limitations}
+Discuss limitations like participant representativeness, sample size, prototype/mock-data constraints, and any unresolved usability issues.
+
+% -----------------------
+\section{Conclusion}
+Summarize your project and core contributions with your prototype, and outline next steps for real-world deployment and future work.
+
+
+% -----------------------
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{bibliography}
+
+
+% -----------------------
+\appendix
+\section{Supplementary Materials}
+Optional appendix for additional supplementary material, including figures, tables, or protocols that do not fit within the 4 to 6 page limit.
+
+\end{document}
