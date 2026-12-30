@@ -1,0 +1,27 @@
+% Slika 1: razvoj zaslona z zemljevidom, od papirja do današnje spletne strani.
+% V preambuli: \usepackage{subcaption} in \usepackage[slovene]{babel}
+% Vstavi pred \maketitle. Slike naj bodo v mapi slike/.
+\begin{teaserfigure}
+  \centering
+  \newcommand{\visina}{71mm}% višina vseh štirih slik
+  \captionsetup[subfigure]{justification=centering}
+  \subcaptionbox{Papirnati prototip\label{fig:razvoj-papir}}
+    {\includegraphics[height=\visina]{slike/slika1a_papir.png}}%
+  \hfill\raisebox{35mm}{$\rightarrow$}\hfill
+  \subcaptionbox{Prvi osnutek v Figmi\label{fig:razvoj-figma}}
+    {\includegraphics[height=\visina]{slike/slika1b_figma.png}}%
+  \hfill\raisebox{35mm}{$\rightarrow$}\hfill
+  \subcaptionbox{Testirani prototip\label{fig:razvoj-testirani}}
+    {\includegraphics[height=\visina]{slike/slika1c_testirani.png}}%
+  \hfill\raisebox{35mm}{$\rightarrow$}\hfill
+  \subcaptionbox{Današnja različica\label{fig:razvoj-danes}}
+    {\includegraphics[height=\visina]{slike/slika1d_danes.png}}
+  \caption{Razvoj zaslona z zemljevidom na telefonu. Testirani prototip je
+    vseboval 14 izmišljenih lokalov, današnja različica pa jih ima 100
+    resničnih, iskanje po jedeh in ulicah ter oznake po vrsti hrane. Zemljevid
+    je po testiranju postal začetni zaslon.}
+  \Description{Štirje zasloni od leve proti desni: ročno narisan zemljevid s
+    kartico lokala, osnutek v Figmi, testirani prototip in današnja spletna
+    stran.}
+  \label{fig:razvoj}
+\end{teaserfigure}
