@@ -15,6 +15,8 @@ export default function Explore() {
   const list = sortRestaurants(findRestaurants(query, filters), sort, saved);
   const favourites = list.filter(r => saved.includes(r.id));
   const others = list.filter(r => !saved.includes(r.id));
+  // The slider on the filters screen can pick any distance, so the chosen one is added if it is not in the list.
+  const distances = [...new Set([...DISTANCES, filters.distance])].sort((a, b) => a - b);
 
   return (
     <section className="screen explore" aria-label="Razišči lokale">
@@ -30,7 +32,7 @@ export default function Explore() {
         <label className={classes('map-tool distance', filters.distance < NO_FILTERS.distance && 'active')}>
           <select aria-label="Največja razdalja" value={filters.distance}
             onChange={e => setFilters({ ...filters, distance: Number(e.target.value) })}>
-            {DISTANCES.map(d => <option key={d} value={d}>{meters(d)}</option>)}
+            {distances.map(d => <option key={d} value={d}>{meters(d)}</option>)}
           </select>
         </label>
         <label className="map-tool sort">

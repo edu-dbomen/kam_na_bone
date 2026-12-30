@@ -1,5 +1,7 @@
 # Usability Testing v2: naloge
 
+> Za drugi krog uporabi `usability_testing_v2_protokol.md`. Spodnje naloge niso primerne za primerjavo s spletno stranjo, ker Menza BF tam nima vpisanega menija, spletna stran pa nima filtra po vrsti hrane.
+
 Naloge za drugi krog testiranja, na prototipu s 100 resničnimi lokali. Naloge in rezultati prvega kroga (14 izmišljenih lokalov) so v `usability_testing.md`.
 
 Pred vsakim udeležencem odpri prototip v novem zasebnem oknu, da so filtri, priljubljeni in mnenja ponastavljeni.
