@@ -10,19 +10,19 @@ Pred vsakim udeležencem odpri prototip v novem zasebnem oknu, da so filtri, pri
 
 ### 1. Preprosta (pričakovano: 8s)
 
-**Naloga:** Kaj je danes na meniju tvoje priljubljene restavracije Menza BF?
+**Naloga:** Kaj je danes na meniju restavracije Interspar Vič? Izberi jed, ki bi jo jedel/-a.
 
-**Uspeh:** Odpre meni Menze BF in izbere jed, ki bi jo želel/-a jesti (zelenjavna rižota, pečen piščanec s krompirjem ali jota).
+**Uspeh:** Odpre meni interspara Vic in izbere jed, ki bi jo želel/-a jesti
 
 ### 2. Srednja (pričakovano: 40s)
 
-**Naloga:** Poišči pizzerijo ali mehiško restavracijo, ki je od tebe oddaljena največ 3 km in ima ceno največ 2 €.
+**Naloga:** Prijatelj ne je mesa. Poišči lokal z brezmesno ponudbo, ki je od FRI oddaljen največ 3 km in ima doplačilo največ 2 €. V Marijanci sta jedla že včeraj, zato gresta tokrat drugam.
 
-**Uspeh:** Odpre lokal, ki ustreza pogojem: Lipca - Indeks (0,00 €, 2,9 km) ali Pr' Picopeku (1,83 €, 2,9 km, danes zaprt).
+**Uspeh:** Odpre lokal, ki ustreza pogojem.
 
 ### 3. Zahtevna (pričakovano: 60s)
 
-**Naloga:** Jedel/-a si v restavraciji pri Fakulteti za elektrotehniko (ne veš, kako se ji reče). Hrana ti je bila všeč, zato ji hočeš dati dobro mnenje in jo dodati med priljubljene. Ne pozabi, da si jedel/-a s prijateljem, ki je vegan.
+**Naloga:** Sošolka ti je priporočila lokal na naslovu Tržaška cesta 25, imena pa se ne spomni. Kateri lokal je to in kolikšno je doplačilo?
 
 **Uspeh:** Najde Menzo FE (Tržaška cesta 25), odda mnenje in jo doda med priljubljene.
 

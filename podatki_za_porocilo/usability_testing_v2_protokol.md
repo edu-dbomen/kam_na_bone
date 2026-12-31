@@ -5,7 +5,7 @@ Vsak udeleženec iste vrste nalog reši na obeh sistemih:
 - **S**: obstoječa spletna stran, https://www.studentska-prehrana.si
 - **V**: naš prototip v2, https://edu-dbomen.github.io/kam_na_bone/
 
-Potrebujemo 4 do 6 zunanjih študentov, ki niso sodelovali v prvem krogu. Najbolje je testirati med delavniki, od 4. do 6. januarja, ker nekateri lokali med prazniki na spletni strani nimajo menija.
+Potrebujemo 4 do 6 zunanjih študentov, ki niso sodelovali v prvem krogu.
 
 ## 1. Pred testiranjem
 
@@ -35,9 +35,7 @@ Zamenjujemo vrstni red sistemov in nabor nalog, da vaja in poznavanje odgovorov 
 
 Pred prototipom dodaj: »V prototipu je vedno ponedeljek, 7. decembra, zato imej ta dan za današnjega.«
 
-Ne povej, kateri sistem smo naredili mi. Če udeleženec vpraša, mu odgovori po koncu.
-
-Zapiši še: fakulteta, kako pogosto uporablja bone, ali pozna spletno stran in ali uporablja mobilno aplikacijo.
+Zapiši še: šifra, lahko samo #, fakulteta, kako pogosto uporablja bone, ali pozna spletno stran in ali uporablja mobilno aplikacijo.
 
 ## 4. Naloge
 
