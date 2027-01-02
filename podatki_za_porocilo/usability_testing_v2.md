@@ -58,7 +58,7 @@ V drugem krogu uporabniškega testiranja so sodelovali 4 zunanji udeleženci (**
 - **P9:** Filtrov ni mogoče takoj najti in jih ni dovolj; razvrščati je mogoče samo po enem kriteriju hkrati. (Izid: uspešno, porabljen čas: 38 s, napake: 0, SEQ: 5)
 - **P10:** Ni mogoče filtrirati po več kriterijih hkrati (na voljo je le filter za brezmesno ponudbo), razdalja pa omogoča le razvrščanje, zato je moral lokale iskati ročno. (Izid: neuspešno / DNF, SEQ: 1)
 
-### 3.1 Poišče lokal po naslovu (pričakovano: 30 s)
+### 3. Poišče lokal po naslovu (pričakovano: 30 s)
 
 **Naloga:** Sošolka ti je priporočila lokal na naslovu Tržaška cesta 25 (oz. Poljanski nasip 2), imena pa se ne spomni. Kateri lokal je to in kolikšno je doplačilo?
 
@@ -82,15 +82,6 @@ V drugem krogu uporabniškega testiranja so sodelovali 4 zunanji udeleženci (**
 - **P8:** Ni znal iskati po točnem naslovu, zato je lokal na koncu ročno našel na zemljevidu. (Izid: uspešno, porabljen čas: 46 s, napake: 0, SEQ: 5)
 - **P9:** Zemljevid je zmeden, filtri so slabši, filter "brezmesna" pa se mu zdi nenavaden. (Izid: uspešno, porabljen čas: 39 s, napake: 1, SEQ: 5)
 - **P10:** V iskalnik lokacije je vpisal "Tržaška cesta 25", vendar ni bilo zadetkov, saj iskanje podpira le kraje in ne ulic. (Izid: neuspešno / DNF, SEQ: 1)
-
-### 3.2 Oddaja mnenja in dodajanje med priljubljene - samo na našem prototipu (pričakovano: 45 s)
-
-**Naloga:** V lokalu, ki si ga našel/-la v prejšnji nalogi, si jedel/-a in hrana ti je bila všeč. Oddaj mu dobro mnenje in ga dodaj med priljubljene.
-
-- **P7:** Največ časa je porabil za pisanje mnenja (opomba za naprej: udeležencem lahko ponudimo vnaprej določeno kratko besedilo), sicer brez težav. (Izid: uspešno, porabljen čas: 30 s, napake: 0, SEQ: 6)
-- **P8:** Šlo je brez težav; pripomnila je, da tipkovnica prekriva iskanje, in izrazila, da ji dodajanje mnenja ni bilo všeč. (Izid: uspešno, porabljen čas: 50 s, napake: 0, SEQ: 6)
-- **P9:** Opravljeno skupaj z nalogo 3.1 (glej opažanja zgoraj).
-- **P10:** Naloga je bila izpuščena.
 
 ## SUS vprašalnik
 
